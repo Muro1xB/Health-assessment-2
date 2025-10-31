@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Assessment - التقييم الصحي | Mohamed Salah</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+/* CSS Variables - نظام الألوان الكامل */
+:root {
+--font-ar: 'Cairo', sans-serif;
+--font-en: 'Roboto', sans-serif;
+--primary: #6366F1;
+--primary-dark: #4F46E5;
+--primary-light: #818CF8;
+--primary-lighter: #A5B4FC;
+--secondary: #10B981;
+--secondary-dark: #059669;
+--secondary-light: #34D399;
+--secondary-lighter: #6EE7B7;
+--accent: #F59E0B;
+--accent-dark: #D97706;
+--accent-light: #FBBF24;
+--accent-lighter: #FCD34D;
+--gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+--gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+--gradient-accent: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF6B6B 100%);
+--gradient-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
+--gradient-danger: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+--gradient-info: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+--gradient-warning: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+--bg: #FFFFFF;
+--bg-secondary: #F8FAFC;
+--bg-tertiary: #F1F5F9;
+--bg-card: #FFFFFF;
+--bg-hover: #F9FAFB;
+--text: #0F172A;
+--text-secondary: #334155;
+--text-light: #475569;
+--text-lighter: #64748B;
+--text-muted: #94A3B8;
+--border: #E2E8F0;
+--border-light: #F1F5F9;
+--border-dark: #CBD5E1;
+--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+--shadow-md: 0 6px 10px -1px rgba(0, 0, 0, 0.1), 0 4px 6px -1px rgba(0, 0, 0, 0.06);
+--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+--shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+--shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+--text-xs: 0.75rem;
+--text-sm: 0.875rem;
+--text-base: 1rem;
+--text-lg: 1.125rem;
+--text-xl: 1.25rem;
+--text-2xl: 1.5rem;
+--text-3xl: 1.875rem;
+--text-4xl: 2.25rem;
+--text-5xl: 3rem;
+--text-6xl: 3.75rem;
+--spacing-xs: 0.25rem;
+--spacing-sm: 0.5rem;
+--spacing-md: 1rem;
+--spacing-lg: 1.5rem;
+--spacing-xl: 2rem;
+--spacing-2xl: 3rem;
+--spacing-3xl: 4rem;
+--radius-sm: 0.375rem;
+--radius-md: 0.5rem;
+--radius-lg: 0.75rem;
+--radius-xl: 1rem;
+--radius-2xl: 1.5rem;
+--radius-full: 9999px;
+--transition-fast: 150ms;
+--transition-base: 300ms;
+--transition-slow: 500ms;
+--transition-all: all 0.3s ease;
+}
+body.dark-mode {
+--bg: #0F172A;
+--bg-secondary: #1E293B;
+--bg-tertiary: #334155;
+--bg-card: #1E293B;
+--bg-hover: #334155;
+--text: #F1F5F9;
+--text-secondary: #E2E8F0;
+--text-light: #CBD5E1;
+--text-lighter: #94A3B8;
+--text-muted: #64748B;
+--border: #334155;
+--border-light: #475569;
+--border-dark: #1E293B;
+--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+--shadow-md: 0 6px 10px -1px rgba(0, 0, 0, 0.5), 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+--shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+--shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+*::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: var(--font-en); font-weight: 600; font-size: var(--text-lg); line-height: 2; color: var(--text); background: var(--bg); transition: background-color var(--transition-base) ease, color var(--transition-base) ease; overflow-x: hidden; min-height: 100vh; }
+h1, h2, h3, h4, h5, h6 { font-weight: 800; line-height: 1.4; margin-bottom: var(--spacing-md); word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; color: var(--text); }
+h1 { font-size: var(--text-5xl); color: var(--primary); margin-bottom: var(--spacing-2xl); text-align: center; }
+h2 { font-size: var(--text-4xl); color: var(--secondary); margin-bottom: var(--spacing-xl); }
+h3 { font-size: var(--text-3xl); color: var(--accent); margin-bottom: var(--spacing-lg); }
+h4 { font-size: var(--text-2xl); color: var(--text-secondary); margin-bottom: var(--spacing-md); }
+h5 { font-size: var(--text-xl); margin-bottom: var(--spacing-sm); }
+h6 { font-size: var(--text-lg); margin-bottom: var(--spacing-sm); }
+p { margin-bottom: var(--spacing-md); word-wrap: break-word; overflow-wrap: break-word; line-height: 2; }
+strong { font-weight: 900; color: var(--text); }
+em { font-style: italic; color: var(--text-secondary); }
+a { color: var(--primary); text-decoration: none; transition: var(--transition-all); }
+a:hover { color: var(--primary-dark); text-decoration: underline; }
+a:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+ul, ol { margin: var(--spacing-md) 0; padding-left: var(--spacing-xl); line-height: 2; }
+li { margin-bottom: var(--spacing-sm); word-wrap: break-word; }
+button { font-family: var(--font-en); cursor: pointer; border: none; outline: none; transition: var(--transition-all); font-weight: 700; }
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.page, .numbered-item, .dual-text-row, .english-side, .arabic-side, .flashcard-back, .explanation, .medical-example, .practical-example, .doctor-note, .professor-explanation, .sub-concept, .comparison-table-3col, .keyword-item, .trick-breakdown, .analysis-step, .tip-box, .question-card, .option-text, .number-card, .key-point, .glossary-item { word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; overflow: auto; white-space: normal; }
+.highlight { padding: 0.3rem 0.6rem; border-radius: 1.2rem; font-weight: 800; transition: var(--transition-all); display: inline-block; line-height: 1.6; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); position: relative; }
+.highlight-1 { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); color: #92400E; border: 1px solid #F59E0B; }
+.highlight-2 { background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%); color: #1E40AF; border: 1px solid #3B82F6; }
+.highlight-3 { background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%); color: #065F46; border: 1px solid #10B981; }
+.highlight-4 { background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%); color: #9F1239; border: 1px solid #EC4899; }
+.highlight-5 { background: linear-gradient(135deg, #E0E7FF 0%, #C7D2FE 100%); color: #5B21B6; border: 1px solid #8B5CF6; }
+.highlight-blood { background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%); color: #991B1B; border: 1px solid #EF4444; }
+.highlight-urine { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); color: #92400E; border: 1px solid #F59E0B; }
+.highlight-blue { background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%); color: #1E40AF; border: 1px solid #3B82F6; }
+.highlight:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-dark); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+body.dark-mode ::-webkit-scrollbar-track { background: var(--bg-tertiary); }
+body.dark-mode ::-webkit-scrollbar-thumb { background: var(--border); }
+header { position: fixed; top: 0; left: 0; right: 0; width: 100%; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: var(--shadow-lg); z-index: 1000; transition: transform var(--transition-base) ease; border-bottom: 2px solid var(--border); }
+body.dark-mode header { background: rgba(30, 41, 59, 0.95); }
+header.hidden { transform: translateY(-100%); }
+.header-container { max-width: 1600px; margin: 0 auto; padding: var(--spacing-md) var(--spacing-xl); display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-xl); flex-wrap: wrap; }
+.logo-section { display: flex; flex-direction: column; gap: 0.3rem; }
+.site-title { font-size: var(--text-xl); font-weight: 900; color: var(--text); font-family: var(--font-en); line-height: 1.3; }
+.developer-name { font-family: var(--font-en); font-size: var(--text-base); font-weight: 900; background: var(--gradient-accent); background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: gradientShift 3s ease infinite; filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5)); }
+@keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.main-nav { display: flex; gap: var(--spacing-sm); flex-wrap: wrap; align-items: center; }
+.main-nav a { padding: 0.75rem 1.5rem; font-size: var(--text-base); font-weight: 800; color: var(--text-secondary); text-decoration: none; border-radius: var(--radius-xl); transition: var(--transition-all); white-space: nowrap; position: relative; }
+.main-nav a:hover { background: var(--gradient-primary); color: white; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.main-nav a.active { background: var(--gradient-primary); color: white; box-shadow: var(--shadow); }
+.theme-toggle { padding: 0.75rem 1.25rem; font-size: var(--text-2xl); border: none; background: var(--bg-card); border-radius: var(--radius-xl); cursor: pointer; transition: var(--transition-all); box-shadow: var(--shadow); }
+.theme-toggle:hover { transform: scale(1.1) rotate(20deg); box-shadow: var(--shadow-lg); }
+.dual-text-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--spacing-xl); align-items: start; margin: var(--spacing-lg) 0; padding: var(--spacing-lg); background: var(--bg-card); border-radius: var(--radius-2xl); box-shadow: var(--shadow); overflow: auto; }
+.english-side { font-family: var(--font-en); font-size: var(--text-xl); font-weight: 700; color: var(--text); text-align: left; direction: ltr; padding: var(--spacing-md); background: var(--bg-secondary); border-radius: var(--radius-lg); border-left: 4px solid var(--primary); grid-column: 1; word-wrap: break-word; overflow-wrap: break-word; line-height: 1.8; }
+.arrow-separator { font-size: var(--text-4xl); color: var(--accent); display: flex; align-items: center; justify-content: center; grid-column: 2; align-self: center; }
+.arrow-separator::before { content: '→'; }
+.arabic-side { font-family: var(--font-ar); font-size: var(--text-xl); font-weight: 700; color: var(--text); text-align: right; direction: rtl; padding: var(--spacing-md); background: var(--bg-secondary); border-radius: var(--radius-lg); border-right: 4px solid var(--secondary); grid-column: 3; word-wrap: break-word; overflow-wrap: break-word; line-height: 2; }
+.page { display: none; padding: 120px var(--spacing-md) var(--spacing-3xl); max-width: 1400px; margin: 0 auto; min-height: 100vh; }
+.page.active-page { display: block; animation: fadeInPage 0.5s ease; }
+@keyframes fadeInPage { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.page h1 { text-align: center; margin-bottom: var(--spacing-3xl); padding-bottom: var(--spacing-md); border-bottom: 4px solid var(--primary); background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.numbered-section { counter-reset: section-counter; }
+.numbered-item { position: relative; margin: var(--spacing-3xl) 0; padding: var(--spacing-2xl); background: var(--bg-card); border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); border-left: 5px solid var(--primary); counter-increment: section-counter; overflow: auto; }
+.numbered-item > h2 { font-size: var(--text-4xl); margin-bottom: var(--spacing-xl); color: var(--primary); padding-bottom: var(--spacing-md); border-bottom: 3px solid var(--border); }
+.flashcard-section { max-width: 900px; margin: var(--spacing-3xl) auto; padding: var(--spacing-xl); }
+.flashcard { width: 100%; max-width: 800px; min-height: 320px; height: auto; margin: 0 auto var(--spacing-xl); perspective: 1000px; cursor: pointer; display: flex; align-items: stretch; }
+.flashcard-inner { position: relative; width: 100%; min-height: 320px; transition: transform 0.6s; transform-style: preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back { position: absolute; width: 100%; min-height: 320px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: var(--spacing-3xl); overflow: auto; white-space: normal; }
+.flashcard-front { background: var(--gradient-primary); }
+.flashcard-front h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; text-align: center; color: white; word-break: break-word; }
+.flashcard-back { background: var(--bg-card); border: 3px solid var(--primary); transform: rotateY(180deg); padding: var(--spacing-xl); }
+.flashcard-back h2 { font-size: var(--text-4xl); color: var(--text); margin-bottom: var(--spacing-md); text-align: center; }
+.flashcard-back h3 { font-size: var(--text-3xl); color: var(--accent); margin-bottom: var(--spacing-xl); text-align: center; }
+.flashcard-back .dual-text-row { width: 100%; font-size: var(--text-base); margin-top: var(--spacing-md); }
+.flashcard-counter { text-align: center; font-size: var(--text-2xl); font-weight: 800; color: var(--text); margin-bottom: var(--spacing-xl); }
+.flashcard-controls { display: flex; justify-content: center; gap: var(--spacing-md); flex-wrap: wrap; }
+.btn-control { padding: var(--spacing-md) var(--spacing-xl); font-size: var(--text-lg); font-weight: 800; border: none; border-radius: var(--radius-xl); background: var(--gradient-secondary); color: white; cursor: pointer; transition: var(--transition-all); box-shadow: var(--shadow); white-space: nowrap; }
+.btn-control:hover { transform: translateY(-3px) scale(1.05); box-shadow: var(--shadow-lg); }
+.btn-control:active { transform: translateY(-1px) scale(1.02); }
+.concept-slide { max-width: 1400px; margin: var(--spacing-xl) auto; padding: var(--spacing-xl); }
+.sub-concept { margin: var(--spacing-3xl) 0; padding: var(--spacing-xl); background: var(--bg-secondary); border-radius: var(--radius-2xl); border: 2px solid var(--border); overflow: auto; }
+.sub-concept h3 { font-size: var(--text-3xl); color: var(--secondary); margin-bottom: var(--spacing-lg); padding-left: var(--spacing-md); border-left: 4px solid var(--secondary); }
+.sub-concept h4 { font-size: var(--text-2xl); color: var(--accent); margin: var(--spacing-xl) 0 var(--spacing-md); }
+.professor-explanation { margin: var(--spacing-xl) 0; padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1)); border-radius: var(--radius-2xl); border: 2px solid var(--primary); border-left: 6px solid var(--primary); overflow: auto; }
+.professor-explanation h4 { color: var(--primary); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm); }
+.professor-explanation p { font-family: var(--font-en); font-size: var(--text-xl); line-height: 2.2; color: var(--text); word-wrap: break-word; text-align: left; direction: ltr; }
+.professor-explanation strong { color: var(--primary-dark); font-weight: 900; }
+.practical-example { margin: var(--spacing-xl) 0; padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border-radius: var(--radius-2xl); border: 2px dashed var(--secondary); border-left: 6px solid var(--secondary); overflow: auto; }
+.practical-example h4 { color: var(--secondary); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm); }
+.practical-example p { font-family: var(--font-en); font-size: var(--text-lg); line-height: 2.2; color: var(--text); word-wrap: break-word; text-align: left; direction: ltr; }
+.practical-example strong { color: var(--secondary-dark); font-weight: 900; }
+.doctor-note { margin: var(--spacing-xl) 0; padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.15)); border-radius: var(--radius-2xl); border: 3px solid var(--accent); box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2); overflow: auto; }
+.doctor-note h4 { color: var(--accent); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm); }
+.doctor-note p { font-family: var(--font-en); font-size: var(--text-xl); line-height: 2.2; color: var(--text); font-weight: 700; word-wrap: break-word; text-align: left; direction: ltr; }
+.doctor-note strong { color: var(--accent-dark); font-weight: 900; }
+.exam-question { margin: var(--spacing-xl) 0; padding: var(--spacing-xl); background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1)); border-radius: var(--radius-2xl); border: 2px solid var(--danger); border-left: 6px solid var(--danger); overflow: auto; }
+.exam-question h4 { color: var(--danger); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm); }
+.exam-question p { font-family: var(--font-en); font-size: var(--text-lg); line-height: 2.2; color: var(--text); word-wrap: break-word; text-align: left; direction: ltr; }
+.comparison-container { max-width: 1400px; margin: var(--spacing-xl) auto; padding: var(--spacing-xl); }
+.comparison-table-3col { display: grid; grid-template-columns: 1fr; gap: 0; margin: var(--spacing-xl) 0; border-radius: var(--radius-2xl); overflow: auto; box-shadow: var(--shadow-xl); }
+.comparison-header { display: grid; grid-template-columns: 1.2fr 1.5fr 1.5fr; gap: 2px; background: var(--gradient-primary); }
+.comparison-header > div { padding: var(--spacing-lg); text-align: center; font-weight: 900; font-size: var(--text-xl); color: white; word-wrap: break-word; }
+.comparison-row { display: grid; grid-template-columns: 1.2fr 1.5fr 1.5fr; gap: 2px; background: var(--border); }
+.comparison-row > div { padding: var(--spacing-lg); background: var(--bg-card); font-size: var(--text-lg); line-height: 1.8; word-wrap: break-word; }
+.col-aspect { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(245, 158, 11, 0.1)); font-weight: 800; text-align: center; display: flex; align-items: center; justify-content: center; }
+.col-item1 { border-right: 4px solid var(--primary); text-align: left; direction: ltr; }
+.col-item2 { border-left: 4px solid var(--secondary); text-align: left; direction: ltr; }
+.numbers-container { max-width: 1200px; margin: var(--spacing-xl) auto; padding: var(--spacing-xl); }
+.number-slide { margin: var(--spacing-3xl) 0; padding: var(--spacing-2xl); background: var(--bg-card); border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); overflow: auto; display: flex; flex-direction: column; align-items: center; }
+.number-highlight { font-size: 8rem; font-weight: 900; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: var(--spacing-lg); animation: numberPulse 2s ease-in-out infinite; }
+@keyframes numberPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.number-title { font-size: var(--text-3xl); color: var(--primary); margin-bottom: var(--spacing-lg); text-align: center; }
+.number-description { font-size: var(--text-xl); color: var(--text); margin-bottom: var(--spacing-xl); text-align: center; max-width: 800px; }
+.number-explanation { width: 100%; margin-top: var(--spacing-xl); }
+.review-section { max-width: 1200px; margin: var(--spacing-xl) auto; padding: var(--spacing-xl); }
+.review-slide { margin: var(--spacing-3xl) 0; padding: var(--spacing-2xl); background: var(--bg-card); border-radius: var(--radius-2xl); box-shadow: var(--shadow-xl); overflow: auto; }
+.review-title { font-size: var(--text-3xl); color: var(--primary); margin-bottom: var(--spacing-lg); text-align: center; }
+.review-content { display: flex; flex-direction: column; gap: var(--spacing-xl); }
+.review-english { font-family: var(--font-en); font-size: var(--text-xl); line-height: 1.8; color: var(--text); padding: var(--spacing-lg); background: var(--bg-secondary); border-radius: var(--radius-xl); border-left: 4px solid var(--primary); }
+.review-arabic { font-family: var(--font-ar); font-size: var(--text-xl); line-height: 2; color: var(--text); padding: var(--spacing-lg); background: var(--bg-secondary); border-radius: var(--radius-xl); border-right: 4px solid var(--secondary); text-align: right; direction: rtl; }
+.review-explanation { margin-top: var(--spacing-lg); padding: var(--spacing-lg); background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1)); border-radius: var(--radius-xl); border: 2px solid var(--primary); }
+.review-explanation h4 { color: var(--primary); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); }
+.review-explanation p { font-size: var(--text-lg); line-height: 1.8; }
+.review-example { margin-top: var(--spacing-lg); padding: var(--spacing-lg); background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); border-radius: var(--radius-xl); border: 2px dashed var(--secondary); }
+.review-example h4 { color: var(--secondary); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); }
+.review-example p { font-size: var(--text-lg); line-height: 1.8; }
+.review-exam-question { margin-top: var(--spacing-lg); padding: var(--spacing-lg); background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1)); border-radius: var(--radius-xl); border: 2px solid var(--danger); }
+.review-exam-question h4 { color: var(--danger); font-size: var(--text-2xl); margin-bottom: var(--spacing-md); }
+.review-exam-question p { font-size: var(--text-lg); line-height: 1.8; }
+.quiz-container, .tricks-container, .words-quiz-container { max-width: 1000px; margin: 0 auto; padding: var(--spacing-xl); text-align: center; font-size: var(--text-2xl); color: var(--text-muted); }
+footer { background: linear-gradient(135deg, #1E40AF 0%, #2563EB 50%, #10B981 100%); color: white; padding: var(--spacing-3xl) var(--spacing-xl); margin-top: var(--spacing-3xl); border-top: 5px solid var(--accent); position: relative; overflow: auto; }
+footer::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 50px 50px; animation: moveBackground 20s linear infinite; }
+@keyframes moveBackground { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+.footer-content { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; text-align: center; }
+.footer-title { font-size: var(--text-4xl); font-weight: 900; margin-bottom: var(--spacing-xl); }
+.contact-links { display: flex; justify-content: center; gap: var(--spacing-xl); flex-wrap: wrap; margin: var(--spacing-3xl) 0; }
+.contact-item { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-xl); background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-2xl); color: white; text-decoration: none; transition: var(--transition-all); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.2); min-width: 200px; }
+.contact-item:hover { transform: translateY(-5px) scale(1.05); background: rgba(255, 255, 255, 0.2); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+.contact-icon { font-size: var(--text-5xl); }
+.contact-text { font-size: var(--text-xl); font-weight: 800; }
+.contact-number { font-size: var(--text-2xl); font-weight: 900; color: #FFD700; }
+.footer-dedication { background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-2xl); padding: var(--spacing-3xl) var(--spacing-xl); margin: var(--spacing-3xl) auto; max-width: 900px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 3px solid rgba(255, 215, 0, 0.3); }
+.dedication-icon { font-size: 5rem; margin-bottom: var(--spacing-md); }
+.footer-dedication h3 { font-size: var(--text-4xl); margin-bottom: var(--spacing-xl); color: #FFD700; font-weight: 900; }
+.dedication-text { font-size: var(--text-xl); line-height: 2.2; font-weight: 700; font-family: var(--font-ar); text-align: center; }
+.dedication-text strong { color: #FFD700; font-size: var(--text-lg); }
+.footer-developer { border-top: 3px solid rgba(255, 255, 255, 0.3); padding-top: var(--spacing-3xl); margin-top: var(--spacing-3xl); }
+.developer-line { font-size: var(--text-2xl); font-weight: 800; margin-bottom: var(--spacing-md); font-family: var(--font-en); }
+.developer-highlight { background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 900; font-size: var(--text-3xl); filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)); }
+.university-line { font-size: var(--text-xl); font-weight: 700; margin-bottom: var(--spacing-md); font-family: var(--font-en); }
+.copyright-line { font-size: var(--text-base); opacity: 0.9; font-family: var(--font-en); }
+@media (max-width: 1024px) { .header-container { padding: var(--spacing-sm) var(--spacing-md); } .main-nav { width: 100%; justify-content: center; } .main-nav a { font-size: var(--text-sm); padding: 0.6rem 1rem; } }
+@media (max-width: 768px) { html { font-size: 14px; } .dual-text-row { grid-template-columns: 1fr; gap: var(--spacing-md); } .english-side { grid-column: 1; order: 1; } .arrow-separator { grid-column: 1; order: 2; transform: rotate(90deg); margin: var(--spacing-sm) 0; } .arabic-side { grid-column: 1; order: 3; } .flashcard { height: 400px; } .flashcard-front h2 { font-size: var(--text-4xl); } .flashcard-back h2 { font-size: var(--text-3xl); } .flashcard-back h3 { font-size: var(--text-2xl); } .btn-control { padding: 0.75rem 1.5rem; font-size: var(--text-base); } .comparison-header, .comparison-row { grid-template-columns: 1fr; } .contact-links { flex-direction: column; align-items: center; gap: var(--spacing-md); } .contact-item { width: 100%; max-width: 300px; } .footer-dedication { padding: var(--spacing-xl) var(--spacing-md); } .dedication-text { font-size: var(--text-base); } .dedication-icon { font-size: var(--text-5xl); } }
+@media (max-width: 640px) { .site-title { font-size: var(--text-lg); } .developer-name { font-size: var(--text-sm); } .main-nav a { font-size: 0.85rem; padding: 0.5rem 0.75rem; } .page { padding: 100px var(--spacing-sm) var(--spacing-xl); } .concept-slide, .comparison-container, .review-section { padding: var(--spacing-md); } .sub-concept, .professor-explanation, .practical-example, .doctor-note { padding: var(--spacing-lg); } .professor-explanation p, .practical-example p, .doctor-note p { font-size: var(--text-base); } .numbers-container { padding: var(--spacing-md); } .number-highlight { font-size: 4rem; } .review-content { gap: var(--spacing-md); } }
+@media (max-width: 480px) { .flashcard { height: 350px; } }
+</style>
+</head>
+<body>
+<header>
+<div class="header-container">
+<div class="logo-section">
+<div class="site-title">📚 Health Assessment - التقييم الصحي</div>
+<div class="developer-name">by Mohamed Salah</div>
+</div>
+<nav class="main-nav">
+<a href="#" onclick="navigateToPage('page1', this); return false;" class="active">🎴 Flashcards</a>
+<a href="#" onclick="navigateToPage('page2', this); return false;">📖 Detailed Explanation</a>
+<a href="#" onclick="navigateToPage('page3', this); return false;">🔄 Comparisons</a>
+<a href="#" onclick="navigateToPage('page4', this); return false;">🔢 Important Numbers</a>
+<a href="#" onclick="navigateToPage('page5', this); return false;">📝 Final Review</a>
+<a href="#" onclick="navigateToPage('page6', this); return false;" style="opacity: 0.5; cursor: not-allowed;">❓ Question Bank</a>
+<a href="#" onclick="navigateToPage('page7', this); return false;" style="opacity: 0.5; cursor: not-allowed;">💡 Exam Tricks</a>
+<a href="#" onclick="navigateToPage('page8', this); return false;" style="opacity: 0.5; cursor: not-allowed;">📚 Words Test</a>
+</nav>
+<button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>
+</div>
+</header>
+<!-- Page 1: Flashcards -->
+<div id="page1" class="page active-page">
+<h1>🎴 Flashcards - البطاقات التعليمية</h1>
+<div class="flashcard-section">
+<div class="flashcard" id="flashcard" onclick="flipCard()">
+<div class="flashcard-inner">
+<div class="flashcard-front">
+<h2 id="card-front-text">Health Assessment</h2>
+</div>
+<div class="flashcard-back" id="card-back">
+<!-- AI will populate this -->
+</div>
+</div>
+</div>
+<div class="flashcard-counter">
+<span id="current-card">1</span> / <span id="total-cards">35</span>
+</div>
+<div class="flashcard-controls">
+<button onclick="prevCard()" class="btn-control">⏮️ Previous</button>
+<button onclick="flipCard()" class="btn-control">🔄 Flip</button>
+<button onclick="speakFlashcard()" class="btn-control">🔊 Speak</button>
+<button onclick="nextCard()" class="btn-control">Next ⏭️</button>
+</div>
+</div>
+</div>
+<!-- Page 2: Detailed Explanation -->
+<div id="page2" class="page">
+<h1>📖 Detailed Explanation - الشرح المفصل</h1>
+<div class="concept-slide numbered-section" id="detailed-explanation">
+<!-- AI will populate this -->
+</div>
+</div>
+<!-- Page 3: Comparisons -->
+<div id="page3" class="page">
+<h1>🔄 Key Comparisons - المقارنات الأساسية</h1>
+<div class="comparison-container numbered-section" id="comparisons">
+<!-- AI will populate this -->
+</div>
+</div>
+<!-- Page 4: Important Numbers -->
+<div id="page4" class="page">
+<h1>🔢 Important Numbers - الأرقام المهمة</h1>
+<div class="numbers-container numbered-section" id="important-numbers">
+<!-- AI will populate this -->
+</div>
+</div>
+<!-- Page 5: Final Review -->
+<div id="page5" class="page">
+<h1>📝 Final Review - المراجعة النهائية</h1>
+<div class="review-section numbered-section" id="final-review">
+<!-- AI will populate this -->
+</div>
+</div>
+<!-- Page 6: Placeholder -->
+<div id="page6" class="page">
+<h1>❓ Question Bank - بنك الأسئلة</h1>
+<div class="quiz-container">
+<p>هذا القسم متاح في الجزء الثاني من البرومبت المخصص للأسئلة والتريكات.</p>
+<p>This section is available in the second part of the prompt, which is dedicated to questions and tricks.</p>
+</div>
+</div>
+<!-- Page 7: Placeholder -->
+<div id="page7" class="page">
+<h1>💡 Exam Tricks - تريكات الامتحان</h1>
+<div class="tricks-container">
+<p>هذا القسم متاح في الجزء الثاني من البرومبت المخصص للأسئلة والتريكات.</p>
+<p>This section is available in the second part of the prompt, which is dedicated to questions and tricks.</p>
+</div>
+</div>
+<!-- Page 8: Placeholder -->
+<div id="page8" class="page">
+<h1>📚 Words Test - امتحان الكلمات</h1>
+<div class="words-quiz-container">
+<p>هذا القسم متاح في الجزء الثاني من البرومبت المخصص للأسئلة والتريكات.</p>
+<p>This section is available in the second part of the prompt, which is dedicated to questions and tricks.</p>
+</div>
+</div>
+<footer>
+<div class="footer-content">
+<h3 class="footer-title">📞 Contact Us - تواصل معنا</h3>
+<div class="contact-links">
+<a href="https://wa.me/201121833902" target="_blank" class="contact-item">
+<span class="contact-icon">📱</span>
+<span class="contact-text">WhatsApp</span>
+<span class="contact-number">01121833902</span>
+</a>
+<a href="tel:+201012575443" class="contact-item">
+<span class="contact-icon">📞</span>
+<span class="contact-text">Phone</span>
+<span class="contact-number">01012575443</span>
+</a>
+<a href="https://www.facebook.com/share/14MZDTy8cxk/" target="_blank" class="contact-item">
+<span class="contact-icon">👤</span>
+<span class="contact-text">Facebook</span>
+<span class="contact-number">Follow Us</span>
+</a>
+</div>
+<div class="footer-dedication">
+<div class="dedication-icon">🤲🏻</div>
+<h3>صدقة جارية</h3>
+<p class="dedication-text">
+صدقة جارية لي ولأمواتي وأموات المسلمين جميعاً وأهلي<br><br>
+<strong>اللهم اغفر لهم وارحمهم وعافهم واعف عنهم<br>
+وأكرم نزلهم ووسع مدخلهم<br>
+واغسلهم بالماء والثلج والبرد<br>
+ونقهم من الخطايا كما ينقى الثوب الأبيض من الدنس<br>
+وأبدلهم داراً خيراً من دارهم وأهلاً خيراً من أهلهم<br>
+وأدخلهم الجنة وأعذهم من عذاب القبر ومن عذاب النار<br>
+واجعل قبورهم روضة من رياض الجنة</strong><br><br>
+آمين يا رب العالمين 🤲🏻
+</p>
+</div>
+<div class="footer-developer">
+<p class="developer-line">
+Developed by <span class="developer-highlight">Mohamed Salah</span>
+</p>
+<p class="university-line">
+1st Nurse - KSIU (King Salman International University)
+</p>
+<p class="copyright-line">
+© 2025 - All Rights Reserved
+</p>
+</div>
+</div>
+</footer>
+<script>
+'use strict';
+var lastScroll = 0; window.addEventListener('scroll', function() { var currentScroll = window.pageYOffset; var header = document.querySelector('header'); if (currentScroll > lastScroll && currentScroll > 100) { header.classList.add('hidden'); } else { header.classList.remove('hidden'); } lastScroll = currentScroll; });
+function navigateToPage(pageId, linkElement) { if (pageId === 'page6' || pageId === 'page7' || pageId === 'page8') { alert('هذا القسم متاح في الجزء الثاني من البرومبت. This section is available in the second part of the prompt.'); return; } var pages = document.querySelectorAll('.page'); pages.forEach(function(page) { page.classList.remove('active-page'); }); document.getElementById(pageId).classList.add('active-page'); var links = document.querySelectorAll('.main-nav a'); links.forEach(function(link) { link.classList.remove('active'); }); linkElement.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function toggleDarkMode() { document.body.classList.toggle('dark-mode'); var isDark = document.body.classList.contains('dark-mode'); localStorage.setItem('darkMode', isDark); document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙'; }
+var flashcardsData = [
+    {
+        front: "Health Assessment",
+        back: {
+            term: "Health Assessment",
+            translation: "التقييم الصحي",
+            english: "The first step of the nursing process, it is the process of gathering information about a client's health and includes systemic collection, verification, interpretation and documentation of data for use by health care professionals.",
+            arabic: "الخطوة الأولى لعملية التمريض، وهي عملية جمع المعلومات عن صحة العميل وتشمل الجمع المنهجي والتحقق والتفسير والتوثيق للبيانات لاستخدامها من قبل متخصصي الرعاية الصحية."
+        }
+    },
+    {
+        front: "Nursing Process",
+        back: {
+            term: "Nursing Process",
+            translation: "عملية التمريض",
+            english: "A systematic problem-solving approach used by nurses to provide individualized care. It includes five steps: Assessment, Diagnosis, Planning, Implementation, and Evaluation (ADPIE).",
+            arabic: "نهج حل المشكلات المنهجي تستخدمه الممرضات لتقديم رعاية فردية. تشمل خمس خطوات: التقييم، والتشخيص، والتخطيط، والتنفيذ، والتقييم (ADPIE)."
+        }
+    },
+    {
+        front: "Comprehensive Assessment",
+        back: {
+            term: "Comprehensive Assessment",
+            translation: "التقييم الشامل",
+            english: "A complete health assessment that includes current health problems, past medical history, family history, lifestyle, review of systems, and complete physical examination. Often performed on admission.",
+            arabic: "تقييم صحي كامل يشمل المشاكل الصحية الحالية، والتاريخ الطبي السابق، والتاريخ العائلي، ونمط الحياة، ومراجعة الأنظمة، والفحص الجسدي الكامل. غالبًا ما يتم عند القبول."
+        }
+    },
+    {
+        front: "Focused Assessment",
+        back: {
+            term: "Focused Assessment",
+            translation: "التقييم المركز",
+            english: "An assessment that is limited to a specific health problem or body system. It is commonly performed after the initial comprehensive assessment has been done and when a patient has a specific health problem that needs immediate attention.",
+            arabic: "تقييم يقتصر على مشكلة صحية محددة أو جهاز في الجسم. يتم عادة بعد التقييم الشامل الأولي وعندما يكون لدى المريض مشكلة صحية محددة تتطلب اهتمامًا فوريًا."
+        }
+    },
+    {
+        front: "Follow-Up Assessment",
+        back: {
+            term: "Follow-Up Assessment",
+            translation: "التقييم المتابعة",
+            english: "Assessment done after a health problem has been identified to monitor the patient's progress, response to treatment, and need for care modifications. It establishes a diagnosis or problem that needs follow-up care, such as monitoring a patient's fever.",
+            arabic: "تقييم يتم بعد تحديد مشكلة صحية لمراقبة تقدم المريض واستجابته للعلاج والحاجة إلى تعديلات الرعاية. يؤسس لتشخيص أو مشكلة تحتاج إلى رعاية متابعة، مثل مراقبة حمى المريض."
+        }
+    },
+    {
+        front: "Emergency Assessment",
+        back: {
+            term: "Emergency Assessment",
+            translation: "التقييم الطارئ",
+            english: "A rapid assessment performed when the patient is at risk of death or serious problems and must be initiated immediately to save the patient's life or prevent further injury. For example, in cases of severe bleeding.",
+            arabic: "تقييم سريع يتم عندما يكون المريض معرضًا لخطر الموت أو مشاكل خطيرة ويجب البدء فيه فورًا لإنقاذ حياة المريض أو منع المزيد من الإصابات. على سبيل المثال، في حالات النزيف الشديد."
+        }
+    },
+    {
+        front: "Objective Data",
+        back: {
+            term: "Objective Data",
+            translation: "البيانات الموضوعية",
+            english: "Data obtained through observation, measurement, or physical examination. It can be observed or measured by a healthcare professional and can also be gathered from lab results or diagnostic tests. Examples: blood pressure, edema, wound appearance.",
+            arabic: "بيانات يتم الحصول عليها من خلال الملاحظة أو القياس أو الفحص الجسدي. يمكن ملاحظتها أو قياسها من قبل متخصص الرعاية الصحية ويمكن أيضًا جمعها من نتائج المختبر أو الاختبارات التشخيصية. أمثلة: ضغط الدم، الوذمة، مظهر الجرح."
+        }
+    },
+    {
+        front: "Subjective Data",
+        back: {
+            term: "Subjective Data",
+            translation: "البيانات الذاتية",
+            english: "Data from the patient's point of view that include feelings, perceptions, and concerns. They cannot be observed by another person. Examples: pain, dizziness, nausea, anxiety.",
+            arabic: "بيانات من وجهة نظر المريض تشمل المشاعر والإدراك والمخاوف. لا يمكن ملاحظتها من قبل شخص آخر. أمثلة: الألم، الدوار، الغثيان، القلق."
+        }
+    },
+    {
+        front: "Interview",
+        back: {
+            term: "Interview",
+            translation: "المقابلة",
+            english: "A planned, purposeful conversation between the nurse and patient to collect subjective data about the patient's health status. It is the primary method for collecting subjective data.",
+            arabic: "محادثة مخططة وهادفة بين الممرضة والمريض لجمع البيانات الذاتية عن الحالة الصحية للمريض. إنها الطريقة الأساسية لجمع البيانات الذاتية."
+        }
+    },
+    {
+        front: "Health History",
+        back: {
+            term: "Health History",
+            translation: "التاريخ الصحي",
+            english: "A record containing information about a patient's past and present health status and personal habits. It includes demographic data, chief complaint, history of present illness, past health history, and more.",
+            arabic: "سجل يحتوي على معلومات عن الحالة الصحية الحالية والسابقة للمريض وعاداته الشخصية. يشمل البيانات الديموغرافية، والشكوى الرئيسية، وتاريخ المرض الحالي، والتاريخ الصحي السابق، وأكثر."
+        }
+    },
+    {
+        front: "Chief Complaint",
+        back: {
+            term: "Chief Complaint",
+            translation: "الشكوى الرئيسية",
+            english: "The reason for seeking healthcare, usually in the client's own words. It is a brief statement describing the reason for the visit. For example: 'I have had chest pain for the past two hours.'",
+            arabic: "سبب طلب الرعاية الصحية، وعادة ما يكون بكلمات العميل نفسه. إنها عبارة موجزة تصف سبب الزيارة. على سبيل المثال: 'لقد كنت أعاني من ألم في الصدر منذ ساعتين.'"
+        }
+    },
+    {
+        front: "COLDSPA Mnemonic",
+        back: {
+            term: "COLDSPA Mnemonic",
+            translation: "اختصار COLDSPA",
+            english: "A mnemonic used to assess symptoms: Character, Onset, Location, Duration, Severity, Pattern, and Associated factors. It helps in systematically gathering information about a patient's symptoms.",
+            arabic: "اختصار يستخدم لتقييم الأعراض: الطبيعة، البداية، الموقع، المدة، الشدة، النمط، والعوامل المصاحبة. يساعد في جمع المعلومات بشكل منهجي عن أعراض المريض."
+        }
+    },
+    {
+        front: "Character (of symptom)",
+        back: {
+            term: "Character (of symptom)",
+            translation: "طبيعة (العرض)",
+            english: "Describes the sign or symptom. How does it feel, look, sound, or smell? For pain: sharp, dull, aching, throbbing, burning.",
+            arabic: "تصف العلامة أو العرض. كيف يشعر، يبدو، يبدو صوته، أو رائحته؟ للألم: حاد، خفيف، نابض، خفقان، حارق."
+        }
+    },
+    {
+        front: "Onset (of symptom)",
+        back: {
+            term: "Onset (of symptom)",
+            translation: "بداية (العرض)",
+            english: "When did the symptom begin? Was it sudden or gradual? What were you doing when it started?",
+            arabic: "متى بدأ العرض؟ هل كان مفاجئًا أو تدريجيًا؟ ماذا كنت تفعل عندما بدأ؟"
+        }
+    },
+    {
+        front: "Location (of symptom)",
+        back: {
+            term: "Location (of symptom)",
+            translation: "موقع (العرض)",
+            english: "Where is the symptom? Does it radiate or move to other areas? Can you point to it with one finger or is it in a general area?",
+            arabic: "أين العرض؟ هل يشع أو يتحرك إلى مناطق أخرى؟ هل يمكنك الإشارة إليه بإصبع واحد أم هو في منطقة عامة؟"
+        }
+    },
+    {
+        front: "Duration (of symptom)",
+        back: {
+            term: "Duration (of symptom)",
+            translation: "مدة (العرض)",
+            english: "How long does the symptom last? Does it come and go? Is it constant or intermittent?",
+            arabic: "كم مدة استمرار العرض؟ هل يأتي ويذهب؟ هل هو مستمر أو متقطع؟"
+        }
+    },
+    {
+        front: "Severity (of symptom)",
+        back: {
+            term: "Severity (of symptom)",
+            translation: "شدة (العرض)",
+            english: "How bad is the symptom? On a scale of 0-10, how would you rate it? Does it interfere with your daily activities?",
+            arabic: "مدى سوء العرض؟ على مقياس من 0-10، كيف تقيمه؟ هل يتداخل مع أنشطتك اليومية؟"
+        }
+    },
+    {
+        front: "Pattern (of symptom)",
+        back: {
+            term: "Pattern (of symptom)",
+            translation: "نمط (العرض)",
+            english: "What makes the symptom better or worse? What time of day does it occur? Is there anything that triggers it?",
+            arabic: "ما الذي يجعل العرض أفضل أو أسوأ؟ في أي وقت من اليوم يحدث؟ هل هناك أي شيء يثيره؟"
+        }
+    },
+    {
+        front: "Associated Factors",
+        back: {
+            term: "Associated Factors",
+            translation: "العوامل المصاحبة",
+            english: "What other symptoms occur along with the primary symptom? For example, nausea with headache, or shortness of breath with chest pain.",
+            arabic: "ما هي الأعراض الأخرى التي تحدث مع العرض الرئيسي؟ على سبيل المثال، الغثيان مع الصداع، أو ضيق التنفس مع ألم الصدر."
+        }
+    },
+    {
+        front: "Introductory Phase (of interview)",
+        back: {
+            term: "Introductory Phase (of interview)",
+            translation: "المرحلة التمهيدية (للمقابلة)",
+            english: "The first phase of the interview where the nurse establishes rapport, ensures a comfortable setting, and states the purpose of the interview. It sets the tone for the entire interaction.",
+            arabic: "المرحلة الأولى من المقابلة حيث تقوم الممرضة ببناء العلاقة، وتضمن بيئة مريحة، وتوضح غرض المقابلة. تحدد نبرة التفاعل بأكمله."
+        }
+    },
+    {
+        front: "Working Phase (of interview)",
+        back: {
+            term: "Working Phase (of interview)",
+            translation: "المرحلة العاملة (للمقابلة)",
+            english: "The data collection phase of the interview where the nurse collects personal data, data about the patient's health status, and identifies the patient's health needs. It should begin from general to specific.",
+            arabic: "مرحلة جمع البيانات في المقابلة حيث تجمع الممرضة البيانات الشخصية، وبيانات عن الحالة الصحية للمريض، وتحدد احتياجات المريض الصحية. يجب أن تبدأ من العام إلى الخاص."
+        }
+    },
+    {
+        front: "Termination Phase (of interview)",
+        back: {
+            term: "Termination Phase (of interview)",
+            translation: "مرحلة الإنهاء (للمقابلة)",
+            english: "The concluding phase of the interview where the nurse summarizes the data collected to ensure nothing is missed and provides closure to the interaction.",
+            arabic: "المرحلة الختامية من المقابلة حيث تلخص الممرضة البيانات التي تم جمعها لضمان عدم تفويت أي شيء وتوفر خاتمة للتفاعل."
+        }
+    },
+    {
+        front: "Open-Ended Questions",
+        back: {
+            term: "Open-Ended Questions",
+            translation: "الأسئلة المفتوحة",
+            english: "Questions that encourage patients to tell their story in their own words. They cannot be answered with a simple 'yes' or 'no'. Examples: 'How are you feeling today?' or 'Tell me about your pain.'",
+            arabic: "أسئلة تشجع المرضى على سرد قصتهم بكلماتهم الخاصة. لا يمكن الإجابة عليها بـ 'نعم' أو 'لا' بسيطة. أمثلة: 'كيف تشعر اليوم؟' أو 'أخبرني عن ألمك.'"
+        }
+    },
+    {
+        front: "Closed-Ended Questions",
+        back: {
+            term: "Closed-Ended Questions",
+            translation: "الأسئلة المغلقة",
+            english: "Questions that can be answered with a one- or two-word response, often 'yes' or 'no'. They are useful for obtaining specific information quickly. Examples: 'Do you have pain?' or 'Are you allergic to any medications?'",
+            arabic: "أسئلة يمكن الإجابة عليها بكلمة أو كلمتين، غالبًا 'نعم' أو 'لا'. مفيدة للحصول على معلومات محددة بسرعة. أمثلة: 'هل تعاني من الألم؟' أو 'هل لديك حساسية من أي أدوية؟'"
+        }
+    },
+    {
+        front: "Misleading Questions",
+        back: {
+            term: "Misleading Questions",
+            translation: "الأسئلة المضللة",
+            english: "Questions that suggest a desired answer or contain the answer within the question. They should be avoided as they can lead to inaccurate information. Example: 'You don't smoke cigarettes, do you?'",
+            arabic: "أسئلة تقترح إجابة مرغوبة أو تحتوي على الإجابة داخل السؤال. يجب تجنبها لأنها يمكن أن تؤدي إلى معلومات غير دقيقة. مثال: 'أنت لا تدخن السجائر، أليس كذلك؟'"
+        }
+    },
+    {
+        front: "Therapeutic Communication",
+        back: {
+            term: "Therapeutic Communication",
+            translation: "التواصل العلاجي",
+            english: "An interactive process between nurse and patient that focuses on advancing the patient's physical and emotional well-being. It includes techniques like active listening, silence, and appropriate questioning.",
+            arabic: "عملية تفاعلية بين الممرضة والمريض تركز على تعزيز الرفاهية الجسدية والعاطفية للمريض. تشمل تقنيات مثل الاستماع النشط، والصمت، والطرح المناسب للأسئلة."
+        }
+    },
+    {
+        front: "Active Listening",
+        back: {
+            term: "Active Listening",
+            translation: "الاستماع النشط",
+            english: "A communication technique that involves being fully present and engaged in the conversation, maintaining eye contact, avoiding interruptions, and providing feedback to show understanding.",
+            arabic: "تقنية تواصل تتضمن الحضور الكامل والمشاركة في المحادثة، والحفاظ على التواصل البصري، وتجنب المقاطعات، وتقديم الملاحظات لإظهار الفهم."
+        }
+    },
+    {
+        front: "Review of Systems (ROS)",
+        back: {
+            term: "Review of Systems (ROS)",
+            translation: "مراجعة الأنظمة",
+            english: "A systematic collection of data about the presence or absence of common symptoms related to each body system, usually conducted in a head-to-toe manner. It helps identify problems the patient may have forgotten to mention.",
+            arabic: "جمع منهجي للبيانات عن وجود أو غياب الأعراض الشائعة المتعلقة بكل جهاز في الجسم، وعادة ما يتم بطريقة من الرأس إلى القدمين. يساعد في تحديد المشاكل التي قد يكون المريض قد نسي ذكرها."
+        }
+    },
+    {
+        front: "Demographic Data",
+        back: {
+            term: "Demographic Data",
+            translation: "البيانات الديموغرافية",
+            english: "Basic information about the patient including age, sex, level of education, marital status, occupation, and religion. This information helps in understanding the patient's background and potential health risks.",
+            arabic: "معلومات أساسية عن المريض تشمل العمر، والجنس، ومستوى التعليم، والحالة الاجتماعية، والمهنة، والدين. تساعد هذه المعلومات في فهم خلفية المريض والمخاطر الصحية المحتملة."
+        }
+    },
+    {
+        front: "Past Health History",
+        back: {
+            term: "Past Health History",
+            translation: "التاريخ الصحي السابق",
+            english: "Information about the patient's general state of health, childhood and adult illnesses, accidents and injuries, operations, and previous hospitalizations. This provides context for current health problems.",
+            arabic: "معلومات عن الحالة الصحية العامة للمريض، وأمراض الطفولة والبلوغ، والحوادث والإصابات، والعمليات، والاستشفاء السابق. يوفر هذا سياقًا للمشاكل الصحية الحالية."
+        }
+    },
+    {
+        front: "Family History",
+        back: {
+            term: "Family History",
+            translation: "التاريخ العائلي",
+            english: "Information about health problems that run in the patient's family, which may indicate genetic predispositions to certain conditions. It includes the health status of parents, siblings, and other close relatives.",
+            arabic: "معلومات عن المشاكل الصحية التي تسري في عائلة المريض، والتي قد تشير إلى استعدادات وراثية لحالات معينة. تشمل الحالة الصحية للوالدين والأشقاء والأقارب الآخرين المقربين."
+        }
+    },
+    {
+        front: "Psychosocial History",
+        back: {
+            term: "Psychosocial History",
+            translation: "التاريخ النفسي الاجتماعي",
+            english: "Information about the patient's home situation, significant others, support systems, and psychological stressors. This helps in understanding the patient's social and emotional environment.",
+            arabic: "معلومات عن الوضع المنزلي للمريض، والأشخاص المهمين الآخرين، وأنظمة الدعم، والمضغوطات النفسية. يساعد هذا في فهم البيئة الاجتماعية والعاطفية للمريض."
+        }
+    },
+    {
+        front: "Verification of Data",
+        back: {
+            term: "Verification of Data",
+            translation: "التحقق من البيانات",
+            english: "The process of confirming the accuracy and completeness of collected data. This may involve repeating questions, clarifying responses, or cross-checking information with other sources.",
+            arabic: "عملية تأكيد دقة واكتمال البيانات التي تم جمعها. قد تتضمن تكرار الأسئلة، أو توضيح الإجابات، أو التحقق من المعلومات مع مصادر أخرى."
+        }
+    },
+    {
+        front: "Interpretation of Data",
+        back: {
+            term: "Interpretation of Data",
+            translation: "تفسير البيانات",
+            english: "The process of analyzing collected data to identify patterns, problems, and potential diagnoses. It requires critical thinking and clinical judgment.",
+            arabic: "عملية تحليل البيانات التي تم جمعها لتحديد الأنماط والمشاكل والتشخيصات المحتملة. تتطلب التفكير النقدي والحكم السريري."
+        }
+    },
+    {
+        front: "Documentation of Data",
+        back: {
+            term: "Documentation of Data",
+            translation: "توثيق البيانات",
+            english: "The process of recording collected and interpreted data in the patient's medical record. This creates a permanent record that can be used for ongoing care, legal purposes, and quality improvement.",
+            arabic: "عملية تسجيل البيانات التي تم جمعها وتفسيرها في السجل الطبي للمريض. هذا ينشئ سجلاً دائمًا يمكن استخدامه للرعاية المستمرة والأغراض القانونية وتحسين الجودة."
+        }
+    },
+    {
+        front: "Rapport",
+        back: {
+            term: "Rapport",
+            translation: "العلاقة",
+            english: "A harmonious relationship characterized by understanding, trust, and emotional connection between the nurse and patient. It is essential for effective communication and assessment.",
+            arabic: "علاقة متناغمة تتميز بالفهم والثقة والاتصال العاطفي بين الممرضة والمريض. إنها ضرورية للتواصل والتقييم الفعالين."
+        }
+    },
+    {
+        front: "Nonverbal Behaviors",
+        back: {
+            term: "Nonverbal Behaviors",
+            translation: "السلوكيات غير اللفظية",
+            english: "Communication without words, including body language, facial expressions, gestures, and posture. They often convey more meaning than verbal communication and should be observed throughout the interview.",
+            arabic: "تواصل بدون كلمات، بما في ذلك لغة الجسم، والتعبيرات الوجهية، والإيماءات، والوضعية. غالبًا ما تنقل معنى أكثر من التواصل اللفظي ويجب ملاحظتها طوال المقابلة."
+        }
+    }
+];
+var currentCardIndex = 0;
+function updateFlashcard() { var card = flashcardsData[currentCardIndex]; document.getElementById('card-front-text').textContent = card.front; document.getElementById('current-card').textContent = currentCardIndex + 1; document.getElementById('total-cards').textContent = flashcardsData.length; var backDiv = document.getElementById('card-back'); backDiv.innerHTML = '<h2>' + card.back.term + '</h2><h3>(' + card.back.translation + ')</h3><div class="dual-text-row"><div class="english-side">' + card.back.english + '</div><div class="arrow-separator"></div><div class="arabic-side">' + card.back.arabic + '</div></div>'; }
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { if (currentCardIndex < flashcardsData.length - 1) { currentCardIndex++; document.getElementById('flashcard').classList.remove('flipped'); updateFlashcard(); } }
+function prevCard() { if (currentCardIndex > 0) { currentCardIndex--; document.getElementById('flashcard').classList.remove('flipped'); updateFlashcard(); } }
+function speakFlashcard() { var card = flashcardsData[currentCardIndex]; if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); var utterance = new SpeechSynthesisUtterance(card.back.term); utterance.lang = 'en-US'; window.speechSynthesis.speak(utterance); } }
+
+// Populate Detailed Explanation page
+function populateDetailedExplanation() {
+    var container = document.getElementById('detailed-explanation');
+    
+    // Section 1: Definition and Purposes of Health Assessment
+    var section1 = document.createElement('div');
+    section1.className = 'numbered-item';
+    section1.innerHTML = `
+        <h2>1. Definition and Purposes of Health Assessment - تعريف وأغراض التقييم الصحي</h2>
+        
+        <div class="sub-concept">
+            <h3>What is Health Assessment? - ما هو التقييم الصحي؟</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Health Assessment</span> is the first step of the nursing process. It is the process of gathering information about a client's health and includes <span class="highlight highlight-1">systemic collection</span>, <span class="highlight highlight-1">verification</span>, <span class="highlight highlight-1">interpretation</span> and <span class="highlight highlight-1">documentation</span> of data for use by health care professionals. Health assessment skills are an essential aspect of every nurse's clinical expertise.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">التقييم الصحي</span> هو الخطوة الأولى لعملية التمريض. إنها عملية جمع المعلومات عن صحة العميل وتشمل <span class="highlight highlight-1">الجمع المنهجي</span>، و<span class="highlight highlight-1">التحقق</span>، و<span class="highlight highlight-1">التفسير</span> و<span class="highlight highlight-1">التوثيق</span> للبيانات لاستخدامها من قبل متخصصي الرعاية الصحية. مهارات التقييم الصحي هي جانب أساسي من خبرة كل ممرضة سريرية.
+                </div>
+            </div>
+            
+            <div class="professor-explanation">
+                <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Think of health assessment as the foundation of a house - without a solid foundation, everything built on top will be unstable. Similarly, without a thorough health assessment, nursing care will be based on incomplete or inaccurate information. The assessment phase is where we gather all the pieces of the puzzle - both subjective (what the patient tells us) and objective (what we observe and measure) data. This comprehensive approach ensures we have a complete picture of the patient's health status before planning care.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        فكر في التقييم الصحي كأساس المنزل - بدون أساس متين، سيكون كل شيء مبني فوقه غير مستقر. وبالمثل، بدون تقييم صحي شامل، ستكون الرعاية التمريضية مبنية على معلومات غير مكتملة أو غير دقيقة. مرحلة التقييم هي حيث نجمع كل أجزاء اللغز - كل من البيانات الذاتية (ما يخبرنا به المريض) والموضوعية (ما نلاحظه ونقيسه). يضمن هذا النهج الشامل أن لدينا صورة كاملة للحالة الصحية للمريض قبل التخطيط للرعاية.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        When a patient is admitted to the hospital with chest pain, the nurse begins with a comprehensive health assessment. This includes asking about the character of the pain (sharp, dull, burning), when it started, what makes it better or worse, and other associated symptoms. The nurse also measures vital signs, performs a physical examination of the cardiovascular system, and reviews the patient's medical history. All this information is then documented and used to determine the appropriate nursing diagnoses and interventions.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        عندما يتم قبول مريض في المستشفى يعاني من ألم في الصدر، تبدأ الممرضة بتقييم صحي شامل. يشمل هذا السؤال عن طبيعة الألم (حاد، خفيف، حارق)، ومتى بدأ، وما الذي يجعله أفضل أو أسوأ، والأعراض الأخرى المصاحبة. تقيس الممرضة أيضًا العلامات الحيوية، وتؤدي فحصًا جسديًا للجهاز القلبي الوعائي، وتراجع التاريخ الطبي للمريض. يتم بعد ذلك توثيق كل هذه المعلومات واستخدامها لتحديد التشخيصات التمريضية والتدخلات المناسبة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Purposes of Health Assessment - أغراض التقييم الصحي</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The main purposes of health assessment are: 1) To <span class="highlight highlight-3">identify the patient's health status</span>, 2) To <span class="highlight highlight-3">identify actual and/or potential health problems</span>, 3) To <span class="highlight highlight-3">establish nursing diagnosis and plan patient's care</span>, and 4) To <span class="highlight highlight-3">evaluate the outcomes and progress of patient's condition</span>.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    الأغراض الرئيسية للتقييم الصحي هي: 1) ل<span class="highlight highlight-3">تحديد الحالة الصحية للمريض</span>، 2) ل<span class="highlight highlight-3">تحديد المشاكل الصحية الفعلية و/أو المحتملة</span>، 3) ل<span class="highlight highlight-3">إعداد تشخيص تمريضي وتخطيط رعاية المريض</span>، و4) ل<span class="highlight highlight-3">تقييم النتائج وتقدم حالة المريض</span>.
+                </div>
+            </div>
+            
+            <div class="doctor-note">
+                <h4>🩺 Doctor's Note - ملاحظة الطبيب</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Remember that health assessment is not just a one-time event but an ongoing process. The patient's condition can change rapidly, especially in acute care settings. Regular reassessment is crucial to detect changes early and modify the plan of care accordingly. Always document your findings accurately and communicate any significant changes to the healthcare team promptly.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        تذكر أن التقييم الصحي ليس مجرد حدث لمرة واحدة بل هو عملية مستمرة. يمكن أن تتغير حالة المريض بسرعة، خاصة في أماكن الرعاية الحادة. إعادة التقييم المنتظمة ضرورية للكشف عن التغيرات مبكرًا وتعديل خطة الرعاية وفقًا لذلك. قم دائمًا بتوثيق نتائجك بدقة وأبلغ عن أي تغييرات كبيرة لفريق الرعاية الصحية بسرعة.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(section1);
+    
+    // Section 2: Types of Assessment
+    var section2 = document.createElement('div');
+    section2.className = 'numbered-item';
+    section2.innerHTML = `
+        <h2>2. Types of Assessment - أنواع التقييم</h2>
+        
+        <div class="sub-concept">
+            <h3>Comprehensive Assessment - التقييم الشامل</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A <span class="highlight highlight-2">comprehensive assessment</span> (also called admission assessment) includes: 1) Current health problems, 2) Past medical history (surgeries, hospitalizations, allergies), 3) Family history, 4) Lifestyle (smoking, alcohol, exercise, nutrition, religious preferences), 5) Review of Systems (ROS), and 6) Complete physical examination. It provides a complete picture of the patient's health status.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">التقييم الشامل</span> (يسمى أيضًا تقييم القبول) يشمل: 1) المشاكل الصحية الحالية، 2) التاريخ الطبي السابق (العمليات، الاستشفاء، الحساسية)، 3) التاريخ العائلي، 4) نمط الحياة (التدخين، الكحول، التمارين، التغذية، التفضيلات الدينية)، 5) مراجعة الأنظمة (ROS)، و6) الفحص الجسدي الكامل. يوفر صورة كاملة للحالة الصحية للمريض.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        When a 65-year-old patient is admitted to the hospital for surgery, the nurse performs a comprehensive assessment. This includes asking about their heart condition, previous surgeries, family history of heart disease, their smoking habit of 20 cigarettes per day for 40 years, their diet high in saturated fats, and their sedentary lifestyle. The nurse then performs a complete head-to-toe physical examination, noting all findings. This comprehensive assessment helps identify potential post-operative complications and plan appropriate care.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        عندما يتم قبول مريض يبلغ من العمر 65 عامًا في المستشفى لإجراء عملية جراحية، تقوم الممرضة بإجراء تقييم شامل. يشمل هذا السؤال عن حالتهم القلبية، والعمليات السابقة، والتاريخ العائلي لأمراض القلب، وعادتهم في تدخين 20 سيجارة يوميًا لمدة 40 عامًا، ونظامهم الغذائي الغني بالدهون المشبعة، ونمط حياتهم المستقر. تقوم الممرضة بعد ذلك بإجراء فحص جسدي كامل من الرأس إلى القدمين، مع ملاحظة جميع النتائج. يساعد هذا التقييم الشامل في تحديد المضاعفات المحتملة بعد الجراحة والتخطيط للرعاية المناسبة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Focused Assessment - التقييم المركز</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A <span class="highlight highlight-2">focused assessment</span> is performed when a patient has a specific health problem that needs immediate attention. It is commonly performed after the initial comprehensive assessment has been done. It concentrates on a particular problem or body system rather than the entire body.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يتم إجراء <span class="highlight highlight-2">التقييم المركز</span> عندما يكون لدى المريض مشكلة صحية محددة تتطلب اهتمامًا فوريًا. يتم عادة بعد التقييم الشامل الأولي. يركز على مشكلة معينة أو جهاز في الجسم بدلاً من الجسم بأكمله.
+                </div>
+            </div>
+            
+            <div class="professor-explanation">
+                <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Focused assessment is like using a magnifying glass instead of a wide-angle lens. While a comprehensive assessment gives you the big picture, a focused assessment allows you to examine a specific problem in detail. For example, if a patient complains of sudden shortness of breath, you would perform a focused respiratory assessment rather than repeating the entire comprehensive assessment. This approach is more efficient and allows for prompt intervention.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        التقييم المركز يشبه استخدام العدسة المكبرة بدلاً من العدسة واسعة الزاوية. بينما يمنحك التقييم الشامل الصورة الكبيرة، يسمح لك التقييم المركز بفحص مشكلة محددة بالتفصيل. على سبيل المثال، إذا شكا المريض من ضيق تنفس مفاجئ، فستقوم بإجراء تقييم تنفسي مركز بدلاً من تكرار التقييم الشامل بأكمله. هذا النهج أكثر كفاءة ويسمح بالتدخل السريع.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Follow-Up Assessment - التقييم المتابعة</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Follow-up assessment</span> is done after a health problem has been identified to monitor the patient's progress, response to treatment, and need for care modifications. It establishes a diagnosis or problem that needs follow-up care, such as monitoring a patient's fever.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يتم <span class="highlight highlight-2">التقييم المتابعة</span> بعد تحديد مشكلة صحية لمراقبة تقدم المريض واستجابته للعلاج والحاجة إلى تعديلات الرعاية. يؤسس لتشخيص أو مشكلة تحتاج إلى رعاية متابعة، مثل مراقبة حمى المريض.
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Emergency Assessment - التقييم الطارئ</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    An <span class="highlight highlight-2">emergency assessment</span> is a rapid assessment performed when the patient is at risk of death or serious problems and must be initiated immediately to save the patient's life or prevent further injury. It focuses on life-threatening conditions that require immediate intervention.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">التقييم الطارئ</span> هو تقييم سريع يتم عندما يكون المريض معرضًا لخطر الموت أو مشاكل خطيرة ويجب البدء فيه فورًا لإنقاذ حياة المريض أو منع المزيد من الإصابات. يركز على الحالات التي تهدد الحياة والتي تتطلب تدخلًا فوريًا.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        When a patient arrives in the emergency department after a car accident with severe bleeding, the nurse performs an emergency assessment. This includes quickly assessing airway, breathing, circulation (ABCs), level of consciousness, and the extent of bleeding. The focus is on identifying and treating life-threatening conditions immediately, such as establishing an airway, controlling bleeding, and initiating intravenous fluids. The comprehensive assessment can wait until the patient is stabilized.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        عندما يصل مريض إلى قسم الطوارئ بعد حادث سيارة بنزيف شديد، تقوم الممرضة بإجراء تقييم طارئ. يشمل هذا تقييم مجرى الهواء والتنفس والدورة الدموية (ABCs)، ومستوى الوعي، ومدى النزيف. التركيز على تحديد وعلاج الحالات التي تهدد الحياة فورًا، مثل إنشاء مجرى الهواء، والسيطرة على النزيف، وبدء السوائل الوريدية. يمكن أن ينتظر التقييم الشامل حتى يتم استقرار المريض.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(section2);
+    
+    // Section 3: Steps of Assessment
+    var section3 = document.createElement('div');
+    section3.className = 'numbered-item';
+    section3.innerHTML = `
+        <h2>3. Steps of Assessment - خطوات التقييم</h2>
+        
+        <div class="sub-concept">
+            <h3>The Four Steps of Assessment - الخطوات الأربع للتقييم</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The assessment process involves four key steps: 1) <span class="highlight highlight-1">Collecting data</span> from a variety of sources, 2) <span class="highlight highlight-1">Verification of the data</span>, 3) <span class="highlight highlight-1">Interpretation of the data</span>, and 4) <span class="highlight highlight-1">Recording or Documenting data</span>. Each step is crucial for ensuring accurate and comprehensive patient assessment.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    تتضمن عملية التقييم أربع خطوات رئيسية: 1) <span class="highlight highlight-1">جمع البيانات</span> من مصادر متنوعة، 2) <span class="highlight highlight-1">التحقق من البيانات</span>، 3) <span class="highlight highlight-1">تفسير البيانات</span>، و4) <span class="highlight highlight-1">تسجيل أو توثيق البيانات</span>. كل خطوة ضرورية لضمان تقييم المريض الدقيق والشامل.
+                </div>
+            </div>
+            
+            <div class="professor-explanation">
+                <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        These four steps form a continuous cycle rather than a linear process. As you collect and verify data, you begin interpreting it, which may lead you to collect additional data. Documentation occurs throughout the process. Think of it as being a detective - you gather evidence (collect data), confirm its reliability (verify), analyze what it means (interpret), and write your report (document). This systematic approach ensures no important information is missed and that your conclusions are based on solid evidence.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        هذه الخطوات الأربع تشكل دورة مستمرة بدلاً من عملية خطية. أثناء جمعك والتحقق من البيانات، تبدأ في تفسيرها، مما قد يؤدي بك إلى جمع بيانات إضافية. يحدث التوثيق طوال العملية. فكر فيها كأنك محقق - تجمع الأدلة (تجمع البيانات)، وتؤكد موثوقيتها (تتحقق)، وتحلل ما تعنيه (تفسر)، وتكتب تقريرك (توثق). يضمن هذا النهج المنهجي عدم تفويت أي معلومات مهمة وأن استنتاجاتك مبنية على أدلة قوية.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Data Collection - جمع البيانات</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Data collection</span> involves gathering information from multiple sources: the patient (primary source), family members, other healthcare providers, and the medical record. It includes both <span class="highlight highlight-3">subjective data</span> (what the patient says) and <span class="highlight highlight-3">objective data</span> (what you observe and measure).
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">جمع البيانات</span> يتضمن جمع المعلومات من مصادر متعددة: المريض (المصدر الأساسي)، وأفراد العائلة، ومقدمي الرعاية الصحية الآخرين، والسجل الطبي. يشمل كل من <span class="highlight highlight-3">البيانات الذاتية</span> (ما يقوله المريض) و<span class="highlight highlight-3">البيانات الموضوعية</span> (ما تلاحظه وتقيسه).
+                </div>
+            </div>
+            
+            <div class="doctor-note">
+                <h4>🩺 Doctor's Note - ملاحظة الطبيب</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Always prioritize data from the patient as they are the primary source. However, when the patient is unable to provide information (unconscious, confused, or very young), rely on secondary sources like family members or previous medical records. Be sure to identify the source of your data when documenting. Remember that data from different sources may sometimes conflict - in such cases, investigate further to determine the most accurate information.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        أعط الأولوية دائمًا للبيانات من المريض لأنه المصدر الأساسي. ومع ذلك، عندما لا يتمكن المريض من توفير المعلومات (فاقد الوعي، مرتبك، أو صغير جدًا)، اعتمد على مصادر ثانوية مثل أفراد العائلة أو السجلات الطبية السابقة. تأكد من تحديد مصدر بياناتك عند التوثيق. تذكر أن البيانات من مصادر مختلفة قد تتعارض أحيانًا - في مثل هذه الحالات، تحقق أكثر لتحديد المعلومات الأكثر دقة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Data Verification - التحقق من البيانات</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Data verification</span> is the process of confirming the accuracy and reliability of collected data. This may involve repeating questions, asking for clarification, observing the patient, or cross-checking information with other sources or previous records.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">التحقق من البيانات</span> هو عملية تأكيد دقة وموثوقية البيانات التي تم جمعها. قد يتضمن هذا تكرار الأسئلة، أو طلب التوضيح، أو ملاحظة المريض، أو التحقق من المعلومات مع مصادر أخرى أو سجلات سابقة.
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Data Interpretation - تفسير البيانات</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Data interpretation</span> involves analyzing the collected data to identify patterns, relationships, and significant findings. This is where you apply critical thinking and clinical judgment to make sense of the information and identify actual or potential health problems.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">تفسير البيانات</span> يتضمن تحليل البيانات التي تم جمعها لتحديد الأنماط والعلاقات والنتائج المهمة. هنا تطبيق التفكير النقدي والحكم السريري لفهم المعلومات وتحديد المشاكل الصحية الفعلية أو المحتملة.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        A nurse collects data showing a patient has a blood pressure of 160/95 mmHg, complains of headaches, has a family history of hypertension, and admits to a high-salt diet. Through interpretation, the nurse identifies these findings as indicating hypertension (high blood pressure) and related risk factors. This interpretation leads to nursing diagnoses like "Ineffective health management related to dietary choices" and "Risk for decreased cardiac output related to hypertension."
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        تجمع ممرضة بيانات تظهر أن مريضًا لديه ضغط دم 160/95 مم زئبق، ويشكو من الصداع، ولديه تاريخ عائلي لارتفاع ضغط الدم، ويعترف بنظام غذائي عالي الملح. من خلال التفسير، تحدد الممرضة هذه النتائج على أنها تشير إلى ارتفاع ضغط الدم وعوامل الخطر ذات الصلة. يؤدي هذا التفسير إلى تشخيصات تمريضية مثل "إدارة صحية غير فعالة متعلقة بالخيارات الغذائية" و"خطر انخفاض النتاج القلبي المرتبط بارتفاع ضغط الدم."
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Data Documentation - توثيق البيانات</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Data documentation</span> is recording the collected and interpreted data in the patient's medical record. Documentation creates a permanent record, facilitates communication among healthcare providers, provides legal protection, and serves as a basis for quality improvement and research.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">توثيق البيانات</span> هو تسجيل البيانات التي تم جمعها وتفسيرها في السجل الطبي للمريض. يخلق التوثيق سجلاً دائمًا، ويسهل التواصل بين مقدمي الرعاية الصحية، ويوفر الحماية القانونية، ويخدم كأساس لتحسين الجودة والبحث.
+                </div>
+            </div>
+            
+            <div class="doctor-note">
+                <h4>🩺 Doctor's Note - ملاحظة الطبيب</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Remember the principle: "If it wasn't documented, it wasn't done." Document data promptly, accurately, and concisely. Use objective language and avoid subjective opinions unless clearly labeled as such. Include both normal and abnormal findings. For abnormal findings, be specific about what you observed, measured, or what the patient reported. Remember that your documentation is a legal document that may be reviewed in case of questions about the care provided.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        تذكر المبدأ: "إذا لم يتم توثيقه، فلم يتم القيام به." وثق البيانات بسرعة ودقة وإيجاز. استخدم لغة موضوعية وتجنب الآراء الذاتية ما لم يتم تحديدها بوضوح على هذا النحو. اذكر النتائج الطبيعية وغير الطبيعية. بالنسبة للنتائج غير الطبيعية، كن محددًا بشأن ما لاحظته أو قسته أو ما أبلغه المريض. تذكر أن توثيقك هو مستند قانوني قد يتم مراجعته في حالة وجود أسئلة حول الرعاية المقدمة.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(section3);
+    
+    // Section 4: Types of Data
+    var section4 = document.createElement('div');
+    section4.className = 'numbered-item';
+    section4.innerHTML = `
+        <h2>4. Types of Data - أنواع البيانات</h2>
+        
+        <div class="sub-concept">
+            <h3>Objective Data - البيانات الموضوعية</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Objective data</span> (also called signs) are data obtained through observation, measurement, or physical examination. They can be observed or measured by a healthcare professional and can also be gathered from lab results or diagnostic tests. Examples include blood pressure, heart rate, temperature, wound appearance, and laboratory values.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">البيانات الموضوعية</span> (تسمى أيضًا علامات) هي بيانات يتم الحصول عليها من خلال الملاحظة أو القياس أو الفحص الجسدي. يمكن ملاحظتها أو قياسها من قبل متخصص الرعاية الصحية ويمكن أيضًا جمعها من نتائج المختبر أو الاختبارات التشخيصية. تشمل الأمثلة ضغط الدم، ومعدل ضربات القلب، ودرجة الحرارة، ومظهر الجرح، والقيم المعملية.
+                </div>
+            </div>
+            
+            <div class="professor-explanation">
+                <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Objective data are like the facts in a court case - they're measurable, observable, and verifiable by multiple people. Two different nurses measuring the same patient's blood pressure should get similar readings. This objectivity makes objective data particularly valuable in healthcare as it provides concrete evidence of the patient's condition. Remember to be specific and precise when documenting objective data - instead of "high blood pressure," document "BP 160/95 mmHg in left arm, sitting position."
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        البيانات الموضوعية تشبه الحقائق في قضية محكمة - فهي قابلة للقياس والملاحظة والتحقق من قبل أشخاص متعددين. يجب أن تحصل ممرضتان مختلفتان تقيسان ضغط دم نفس المريض على قراءات متشابهة. هذا الموضوعية يجعل البيانات الموضوعية ذات قيمة خاصة في الرعاية الصحية لأنها توفر أدلة ملموسة لحالة المريض. تذكر أن تكون محددًا ودقيقًا عند توثيق البيانات الموضوعية - بدلاً من "ارتفاع ضغط الدم"، وثق "ضغط الدم 160/95 مم زئبق في الذراع الأيسر، وضعية الجلوس."
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Subjective Data - البيانات الذاتية</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    <span class="highlight highlight-2">Subjective data</span> (also called symptoms) are data from the patient's point of view that include feelings, perceptions, and concerns. They cannot be observed or measured by another person. Examples include pain, dizziness, nausea, anxiety, and fatigue.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">البيانات الذاتية</span> (تسمى أيضًا أعراض) هي بيانات من وجهة نظر المريض تشمل المشاعر والإدراك والمخاوف. لا يمكن ملاحظتها أو قياسها من قبل شخص آخر. تشمل الأمثلة الألم، والدوار، والغثيان، والقلق، والإرهاق.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        A patient tells the nurse, "I feel dizzy when I stand up quickly, and I've been feeling more tired than usual for the past week." These are subjective data - the nurse cannot see or measure dizziness or fatigue directly. However, the nurse can observe objective data related to these complaints, such as the patient's blood pressure dropping when standing up (orthostatic hypotension) or observing the patient's gait being unsteady. Both types of data together provide a more complete picture of the patient's condition.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        يخبر المريض الممرضة: "أشعر بالدوار عندما أقف بسرعة، وقد كنت أشعر بإرهاق أكثر من المعتاد خلال الأسبوع الماضي." هذه بيانات ذاتية - لا تستطيع الممرضة رؤية أو قياس الدوار أو الإرهاق مباشرة. ومع ذلك، يمكن للممرضة ملاحظة بيانات موضوعية متعلقة بهذه الشكاوى، مثل انخفاض ضغط دم المريض عند الوقوف (انخفاض ضغط الدم الانتصابي) أو ملاحظة أن مشية المريض غير مستقرة. كلا النوعين من البيانات معًا يوفران صورة أكثر اكتمالاً لحالة المريض.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(section4);
+    
+    // Section 5: Interview and Health History
+    var section5 = document.createElement('div');
+    section5.className = 'numbered-item';
+    section5.innerHTML = `
+        <h2>5. Interview and Health History - المقابلة والتاريخ الصحي</h2>
+        
+        <div class="sub-concept">
+            <h3>The Health Assessment Interview - مقابلة التقييم الصحي</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The <span class="highlight highlight-2">health assessment interview</span> provides an opportunity to gather detailed information about events and experiences that have contributed to a patient's current health status. It is the primary method for collecting <span class="highlight highlight-3">subjective data</span>. <span class="highlight highlight-3">Communication skills</span> play an important role in conducting a successful interview and in developing a nurse-patient relationship.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    توفر <span class="highlight highlight-2">مقابلة التقييم الصحي</span> فرصة لجمع معلومات مفصلة عن الأحداث والتجارب التي ساهمت في الحالة الصحية الحالية للمريض. إنها الطريقة الأساسية لجمع <span class="highlight highlight-3">البيانات الذاتية</span>. <span class="highlight highlight-3">مهارات التواصل</span> تلعب دورًا مهمًا في إجراء مقابلة ناجحة وفي تطوير علاقة الممرضة بالمريض.
+                </div>
+            </div>
+            
+            <div class="professor-explanation">
+                <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        The interview is more than just asking questions - it's about building trust and creating a safe space for the patient to share sensitive information. Think of it as a therapeutic conversation, not an interrogation. The environment matters - ensure privacy, minimize distractions, and maintain eye contact. Your nonverbal communication speaks volumes - lean slightly forward to show interest, nod to acknowledge understanding, and maintain an open posture. Remember that patients may not always tell you everything at once - sometimes they need to build trust before sharing sensitive information.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        المقابلة أكثر من مجرد طرح الأسئلة - إنها تتعلق ببناء الثقة وخلق مساحة آمنة للمريض لمشاركة معلومات حساسة. فكر فيها كمحادثة علاجية، وليس استجوابًا. البيئة مهمة - ضمان الخصوصية، وتقليل عوامل التشتيت، والحفاظ على التواصل البصري. تواصلك غير اللفظي يقول الكثير - انحن قليلاً إلى الأمام لإظهار الاهتمام، وارفع رأسك للاعتراف بالفهم، وحافظ على وضعية مفتوحة. تذكر أن المرضى قد لا يخبرونك بكل شيء دفعة واحدة - أحيانًا يحتاجون إلى بناء الثقة قبل مشاركة المعلومات الحساسة.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Phases of the Interview - مراحل المقابلة</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The interview consists of three phases: 1) <span class="highlight highlight-1">Introductory phase</span> - establish rapport, ensure comfort, state purpose; 2) <span class="highlight highlight-1">Working phase</span> - collect data, begin general to specific; 3) <span class="highlight highlight-1">Termination phase</span> - summarize, provide closure.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    تتكون المقابلة من ثلاث مراحل: 1) <span class="highlight highlight-1">المرحلة التمهيدية</span> - بناء العلاقة، ضمان الراحة، توضيح الغرض؛ 2) <span class="highlight highlight-1">المرحلة العاملة</span> - جمع البيانات، البدء من العام إلى الخاص؛ 3) <span class="highlight highlight-1">مرحلة الإنهاء</span> - تلخيص، توفير الخاتمة.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        In the introductory phase, the nurse says: "Hello Mr. Smith, I'm Sarah, your nurse today. I'd like to ask you some questions about your health to better understand how to help you. Is now a good time?" In the working phase, the nurse begins with general questions like "How are you feeling today?" before moving to specific questions about the patient's chest pain. In the termination phase, the nurse summarizes: "So you've been having chest pain for two days, it's sharp when you breathe deeply, and you feel short of breath. Is that correct? Thank you for sharing this information with me."
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        في المرحلة التمهيدية، تقول الممرضة: "مرحبًا يا سيد سميث، أنا سارة، ممرضتك اليوم. أود أن أسألك بعض الأسئلة عن صحتك لفهم أفضل كيفية مساعدتك. هل الوقت مناسب الآن؟" في المرحلة العاملة، تبدأ الممرضة بأسئلة عامة مثل "كيف تشعر اليوم؟" قبل الانتقال إلى أسئلة محددة عن ألم الصدر لدى المريض. في مرحلة الإنهاء، تلخص الممرضة: "إذن كنت تعاني من ألم في الصدر منذ يومين، وهو حاد عند التنفس بعمق، وتشعر بضيق في التنفس. هل هذا صحيح؟ شكرًا لمشاركتي هذه المعلومات."
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Questioning Techniques - تقنيات طرح الأسئلة</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Effective questioning involves using a mix of <span class="highlight highlight-2">open-ended questions</span> (encourage detailed responses) and <span class="highlight highlight-2">closed-ended questions</span> (obtain specific information). Avoid <span class="highlight highlight-4">misleading questions</span> that suggest desired answers. Use therapeutic communication techniques like active listening and appropriate silence.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يتضمن طرح الأسئلة الفعال استخدام مزيج من <span class="highlight highlight-2">الأسئلة المفتوحة</span> (تشجع الردود المفصلة) و<span class="highlight highlight-2">الأسئلة المغلقة</span> (تحصل على معلومات محددة). تجنب <span class="highlight highlight-4">الأسئلة المضللة</span> التي تقترح إجابات مرغوبة. استخدم تقنيات التواصل العلاجي مثل الاستماع النشط والصمت المناسب.
+                </div>
+            </div>
+            
+            <div class="doctor-note">
+                <h4>🩺 Doctor's Note - ملاحظة الطبيب</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        The art of questioning is knowing when to use open-ended versus closed-ended questions. Start with open-ended questions to encourage the patient to tell their story, then use closed-ended questions to clarify specific details. For example, start with "Tell me about your pain" (open-ended), then follow with "On a scale of 0-10, how severe is it?" (closed-ended). Remember that silence can be powerful - give patients time to think and respond without rushing them.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        فن طرح الأسئلة هو معرفة متى تستخدم الأسئلة المفتوحة مقابل المغلقة. ابدأ بالأسئلة المفتوحة لتشجيع المريض على سرد قصته، ثم استخدم الأسئلة المغلقة لتوضيح التفاصيل المحددة. على سبيل المثال، ابدأ بـ "أخبرني عن ألمك" (مفتوح)، ثم اتبع بـ "على مقياس من 0-10، ما مدى شدته؟" (مغلق). تذكر أن الصمت يمكن أن يكون قويًا - أعط المرضى وقتًا للتفكير والرد دون استعجالهم.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sub-concept">
+            <h3>Complete Health History - التاريخ الصحي الكامل</h3>
+            
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A <span class="highlight highlight-2">complete health history</span> includes: <span class="highlight highlight-3">Demographic Data</span> (age, sex, education, marital status, occupation, religion), <span class="highlight highlight-3">Chief Complaint</span> (reason for seeking care), <span class="highlight highlight-3">History of Present Health Concern</span>, <span class="highlight highlight-3">Past Health History</span>, <span class="highlight highlight-3">Current Health Status</span>, and <span class="highlight highlight-3">Psychosocial History</span>.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يشمل <span class="highlight highlight-2">التاريخ الصحي الكامل</span>: <span class="highlight highlight-3">البيانات الديموغرافية</span> (العمر، الجنس، التعليم، الحالة الاجتماعية، المهنة، الدين)، <span class="highlight highlight-3">الشكوى الرئيسية</span> (سبب طلب الرعاية)، <span class="highlight highlight-3">تاريخ القلق الصحي الحالي</span>، <span class="highlight highlight-3">التاريخ الصحي السابق</span>، <span class="highlight highlight-3">الحالة الصحية الحالية</span>، و<span class="highlight highlight-3">التاريخ النفسي الاجتماعي</span>.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        When taking a complete health history from a 45-year-old woman admitted with diabetes complications, the nurse would document: Demographic data (45-year-old female, married, teacher, Muslim), Chief Complaint ("I've been feeling very tired and my blood sugar has been high for the past week"), History of Present Health Concern (details about the diabetes symptoms), Past Health History (diagnosed with type 2 diabetes 5 years ago, hypertension), Current Health Status (medications, diet, exercise patterns), and Psychosocial History (family support, stress levels, coping mechanisms).
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        عند أخذ تاريخ صحي كامل من امرأة تبلغ من العمر 45 عامًا مقبولة بمضاعفات السكري، توثق الممرضة: البيانات الديموغرافية (أنثى تبلغ من العمر 45 عامًا، متزوجة، معلمة، مسلمة)، الشكوى الرئيسية ("لقد كنت أشعر بالتعب الشديد وارتفاع سكر الدم خلال الأسبوع الماضي")، تاريخ القلق الصحي الحالي (تفاصيل حول أعراض السكري)، التاريخ الصحي السابق (تشخيص بداء السكري من النوع 2 منذ 5 سنوات، ارتفاع ضغط الدم)، الحالة الصحية الحالية (الأدوية، النظام الغذائي، أنماط التمارين)، والتاريخ النفسي الاجتماعي (دعم الأسرة، مستويات التوتر، آليات التكيف).
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(section5);
+}
+
+// Populate Comparisons page
+function populateComparisons() {
+    var container = document.getElementById('comparisons');
+    
+    // Comparison 1: Types of Assessment
+    var comparison1 = document.createElement('div');
+    comparison1.className = 'numbered-item';
+    comparison1.innerHTML = `
+        <h2>1. Types of Assessment Comparison - مقارنة أنواع التقييم</h2>
+        
+        <div class="comparison-table-3col">
+            <div class="comparison-header">
+                <div class="col-aspect">Type of Assessment / نوع التقييم</div>
+                <div class="col-item1">When Performed / متى يتم</div>
+                <div class="col-item2">Focus / التركيز</div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Comprehensive Assessment <em>التقييم الشامل</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-2">On admission</span> <em>عند القبول</em><br>
+                    First time patient is seen <em>أول مرة يتم رؤية المريض</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-3">Complete picture</span></strong>: All body systems, complete health history <em>صورة كاملة</em>: جميع أجهزة الجسم، تاريخ صحي كامل
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Focused Assessment <em>التقييم المركز</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-2">Specific problem</span> <em>مشكلة محددة</em><br>
+                    After comprehensive assessment <em>بعد التقييم الشامل</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-3">Specific area</span></strong>: Particular problem or body system <em>منطقة محددة</em>: مشكلة معينة أو جهاز في الجسم
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Follow-Up Assessment <em>التقييم المتابعة</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-2">Ongoing</span> <em>مستمر</em><br>
+                    After problem identified <em>بعد تحديد المشكلة</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-3">Progress monitoring</span></strong>: Response to treatment, condition changes <em>مراقبة التقدم</em>: الاستجابة للعلاج، تغيرات الحالة
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Emergency Assessment <em>التقييم الطارئ</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-2">Life-threatening</span> <em>مهدد للحياة</em><br>
+                    Immediate danger <em>خطر فوري</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-3">ABCs first</span></strong>: Airway, breathing, circulation <em>ABCs أولاً</em>: مجرى الهواء، التنفس، الدورة الدموية
+                </div>
+            </div>
+        </div>
+        
+        <div class="professor-explanation">
+            <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Understanding when to use each type of assessment is crucial for efficient and effective nursing care. Think of it as having different tools in your toolbox - you wouldn't use a sledgehammer for a task that requires a delicate touch. Similarly, you don't need a comprehensive assessment for every patient interaction. The key is to match the type of assessment to the situation. For example, a post-operative patient recovering well might only need focused assessments of their surgical site and vital signs, while a new admission requires a comprehensive assessment to establish a baseline.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    فهم متى تستخدم كل نوع من أنواع التقييم أمر بالغ الأهمية للرعاية التمريضية الفعالة والكفؤة. فكر فيها كأن لديك أدوات مختلفة في صندوق الأدوات الخاص بك - لن تستخدم مطرقة ثقيلة لمهمة تتطلب لمسة دقيقة. وبالمثل، لا تحتاج إلى تقييم شامل لكل تفاعل مع المريض. المفتاح هو مطابقة نوع التقييم مع الموقف. على سبيل المثال، قد يحتاج المريض بعد الجراحة الذي يتعافى جيدًا فقط إلى تقييمات مركزة لموقع الجراحي والعلامات الحيوية، بينما يتطلب القبول الجديد تقييمًا شاملاً لإنشاء خط أساسي.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(comparison1);
+    
+    // Comparison 2: Subjective vs Objective Data
+    var comparison2 = document.createElement('div');
+    comparison2.className = 'numbered-item';
+    comparison2.innerHTML = `
+        <h2>2. Subjective vs Objective Data Comparison - مقارنة البيانات الذاتية والموضوعية</h2>
+        
+        <div class="comparison-table-3col">
+            <div class="comparison-header">
+                <div class="col-aspect">Aspect / الجانب</div>
+                <div class="col-item1">Subjective Data / البيانات الذاتية</div>
+                <div class="col-item2">Objective Data / البيانات الموضوعية</div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Definition <em>التعريف</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-2">Patient's perspective</span> <em>وجهة نظر المريض</em><br>
+                    Feelings, perceptions, concerns <em>المشاعر، الإدراك، المخاوف</em>
+                </div>
+                <div class="col-item2">
+                    <span class="highlight highlight-2">Observable/measurable</span> <em>قابل للملاحظة/القياس</em><br>
+                    Signs, measurements, findings <em>العلامات، القياسات، النتائج</em>
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Source <em>المصدر</em>
+                </div>
+                <div class="col-item1">
+                    <strong><span class="highlight highlight-3">Patient reports</span></strong> <em>تقارير المريض</em><br>
+                    "I feel dizzy" <em>"أشعر بالدوار"</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-3">Nurse observes</span></strong> <em>الممرضة تلاحظ</em><br>
+                    BP 90/60, unsteady gait <em>ضغط الدم 90/60، مشية غير مستقرة</em>
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Verification <em>التحقق</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-4">Cannot be verified</span> <em>لا يمكن التحقق منها</em><br>
+                    Personal experience <em>تجربة شخصية</em>
+                </div>
+                <div class="col-item2">
+                    <span class="highlight highlight-4">Can be verified</span> <em>يمكن التحقق منها</em><br>
+                    Multiple observers get same result <em>عدة ملاحظين يحصلون على نفس النتيجة</em>
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Examples <em>أمثلة</em>
+                </div>
+                <div class="col-item1">
+                    <strong><span class="highlight highlight-1">Pain, nausea, anxiety</span></strong> <em>الألم، الغثيان، القلق</em><br>
+                    Fatigue, weakness <em>الإرهاق، الضعف</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-1">Vital signs, wound appearance</span></strong> <em>العلامات الحيوية، مظهر الجرح</em><br>
+                    Lab values, physical findings <em>القيم المعملية، النتائج الجسدية</em>
+                </div>
+            </div>
+        </div>
+        
+        <div class="practical-example">
+            <h4>🏥 Practical Example - مثال عملي</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A patient with diabetes reports "I feel shaky and weak" (subjective). The nurse checks their blood glucose and finds it to be 55 mg/dL (objective). Both pieces of information are important - the patient's symptoms led to the check, and the objective measurement confirms hypoglycemia. The nurse then documents both: "Patient reports feeling shaky and weak. Blood glucose 55 mg/dL via fingerstick. Given 15g oral glucose as per protocol." This demonstrates how subjective and objective data work together to provide a complete picture.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يبلغ مريض مصاب بالسكري "أشعر بالارتعاش والضعف" (ذاتي). تتحقق الممرضة من جلوكوز الدم وتجده 55 مجم/ديسيلتر (موضوعي). كلتا المعلومتين مهمتان - أعراض المريض أدت إلى الفحص، والقياس الموضوعي يؤكد نقص سكر الدم. توثق الممرضة بعد ذلك كليهما: "يبلغ المريض عن الشعور بالارتعاش والضعف. جلوكوز الدم 55 مجم/ديسيلتر عبر وخز الإصبع. تم إعطاء 15جم جلوكوز عن طريق الفم وفقًا للبروتوكول." هذا يوضح كيف تعمل البيانات الذاتية والموضوعية معًا لتوفير صورة كاملة.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(comparison2);
+    
+    // Comparison 3: Open vs Closed Questions
+    var comparison3 = document.createElement('div');
+    comparison3.className = 'numbered-item';
+    comparison3.innerHTML = `
+        <h2>3. Open vs Closed Questions Comparison - مقارنة الأسئلة المفتوحة والمغلقة</h2>
+        
+        <div class="comparison-table-3col">
+            <div class="comparison-header">
+                <div class="col-aspect">Characteristic / السمة</div>
+                <div class="col-item1">Open-Ended Questions / الأسئلة المفتوحة</div>
+                <div class="col-item2">Closed-Ended Questions / الأسئلة المغلقة</div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Purpose <em>الغرض</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-2">Encourage narrative</span> <em>تشجيع السرد</em><br>
+                    Get detailed information <em>الحصول على معلومات مفصلة</em>
+                </div>
+                <div class="col-item2">
+                    <span class="highlight highlight-2">Obtain specific facts</span> <em>الحصول على حقائق محددة</em><br>
+                    Quick information <em>معلومات سريعة</em>
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Response Type <em>نوع الرد</em>
+                </div>
+                <div class="col-item1">
+                    <strong><span class="highlight highlight-3">Detailed explanation</span></strong> <em>شرح مفصل</em><br>
+                    Patient's own words <em>كلمات المريض الخاصة</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-3">Brief answer</span></strong> <em>إجابة موجزة</em><br>
+                    Yes/no or specific data <em>نعم/لا أو بيانات محددة</em>
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Examples <em>أمثلة</em>
+                </div>
+                <div class="col-item1">
+                    <span class="highlight highlight-4">"How are you feeling?"</span> <em>"كيف تشعر؟"</em><br>
+                    "Tell me about your pain" <em>"أخبرني عن ألمك"</em>
+                </div>
+                <div class="col-item2">
+                    <span class="highlight highlight-4">"Are you in pain?"</span> <em>"هل تعاني من الألم؟"</em><br>
+                    "Rate your pain 0-10" <em>"قيم ألمك من 0-10"</em>
+                </div>
+            </div>
+            
+            <div class="comparison-row">
+                <div class="col-aspect">
+                    Best Used When <em>أفضل استخدام عند</em>
+                </div>
+                <div class="col-item1">
+                    <strong><span class="highlight highlight-1">Beginning interview</span></strong> <em>بداية المقابلة</em><br>
+                    Exploring concerns <em>استكشاف المخاوف</em>
+                </div>
+                <div class="col-item2">
+                    <strong><span class="highlight highlight-1">Clarifying details</span></strong> <em>توضيح التفاصيل</em><br>
+                    Emergency situations <em>حالات الطوارئ</em>
+                </div>
+            </div>
+        </div>
+        
+        <div class="doctor-note">
+            <h4>🩺 Doctor's Note - ملاحظة الطبيب</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The art of interviewing lies in knowing when to use each type of question. Start with open-ended questions to build rapport and encourage the patient to share their story. Then use closed-ended questions to obtain specific details needed for assessment. For example: "Tell me about your headaches" (open) → "How often do they occur?" (closed) → "On a scale of 1-10, how severe are they?" (closed). This combination allows you to gather both comprehensive and specific information efficiently.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    فن المقابلة يكمن في معرفة متى تستخدم كل نوع من الأسئلة. ابدأ بالأسئلة المفتوحة لبناء العلاقة وتشجيع المريض على مشاركة قصته. ثم استخدم الأسئلة المغلقة للحصول على تفاصيل محددة مطلوبة للتقييم. على سبيل المثال: "أخبرني عن صداعك" (مفتوح) → "كم مرة تحدث؟" (مغلق) → "على مقياس من 1-10، ما مدى شدتها؟" (مغلق). هذا المزيج يسمح لك بجمع المعلومات الشاملة والمحددة بكفاءة.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(comparison3);
+}
+
+// Populate Important Numbers page
+function populateImportantNumbers() {
+    var container = document.getElementById('important-numbers');
+    
+    // Number 1: Pain Scale
+    var number1 = document.createElement('div');
+    number1.className = 'number-slide';
+    number1.innerHTML = `
+        <div class="number-highlight">0-10</div>
+        <div class="number-title">Pain Scale - مقياس الألم</div>
+        <div class="number-description">Standard numeric rating scale for pain intensity / مقياس رقمي قياسي لشدة الألم</div>
+        <div class="number-explanation">
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The <span class="highlight highlight-2">0-10 pain scale</span> is the most commonly used tool for pain assessment. Patients are asked to rate their pain on a scale from <span class="highlight highlight-1">0 (no pain)</span> to <span class="highlight highlight-1">10 (worst imaginable pain)</span>. This provides a standardized method for assessing pain intensity and monitoring the effectiveness of pain management interventions.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    <span class="highlight highlight-2">مقياس الألم من 0-10</span> هو الأداة الأكثر شيوعًا لتقييم الألم. يُطلب من المرضى تقييم ألمهم على مقياس من <span class="highlight highlight-1">0 (لا يوجد ألم)</span> إلى <span class="highlight highlight-1">10 (أسوأ ألم يمكن تصوره)</span>. يوفر هذا طريقة موحدة لتقييم شدة الألم ومراقبة فعالية تدخلات إدارة الألم.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        A post-operative patient rates their pain as 7/10. The nurse administers prescribed pain medication. One hour later, the nurse asks the patient to rate their pain again, and they report it's now 3/10. This numeric data clearly shows the intervention was effective. The nurse would document: "Patient reported pain 7/10. Administered morphine 2mg IV. One hour later, patient reports pain 3/10. Appears more comfortable."
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        مريض بعد الجراحة يقيم ألمه بـ 7/10. تعطي الممرضة دواء الألم الموصوف. بعد ساعة واحدة، تطلب الممرضة من المريض تقييم ألمه مرة أخرى، ويبلغ أنه الآن 3/10. هذه البيانات الرقمية تظهر بوضوح أن التدخل كان فعالًا. توثق الممرضة: "أبلغ المريض عن ألم 7/10. تم إعطاء مورفين 2 مجم وريدي. بعد ساعة واحدة، يبلغ المريض عن ألم 3/10. يبدو أكثر راحة."
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(number1);
+    
+    // Number 2: Vital Signs Temperature
+    var number2 = document.createElement('div');
+    number2.className = 'number-slide';
+    number2.innerHTML = `
+        <div class="number-highlight">36.5-37.5°C</div>
+        <div class="number-title">Normal Body Temperature - درجة حرارة الجسم الطبيعية</div>
+        <div class="number-description">Average range for normal adult body temperature / النطاق المتوسط لدرجة حرارة الجسم الطبيعية للبالغين</div>
+        <div class="number-explanation">
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Normal body temperature typically ranges from <span class="highlight highlight-2">36.5°C to 37.5°C</span> (97.7°F to 99.5°F) when measured orally. Temperature can vary based on the time of day (lower in the morning, higher in the evening), activity level, and in women, the menstrual cycle phase. A temperature above <span class="highlight highlight-1">37.5°C</span> or <span class="highlight highlight-1">99.5°F</span> is generally considered a fever.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    تتراوح درجة حرارة الجسم الطبيعية عادة من <span class="highlight highlight-2">36.5 درجة مئوية إلى 37.5 درجة مئوية</span> (97.7 درجة فهرنهايت إلى 99.5 درجة فهرنهايت) عند قياسها عن طريق الفم. يمكن أن تختلف درجة الحرارة بناءً على وقت اليوم (أقل في الصباح، أعلى في المساء)، ومستوى النشاط، وفي النساء، مرحلة الدورة الشهرية. تعتبر درجة الحرارة فوق <span class="highlight highlight-1">37.5 درجة مئوية</span> أو <span class="highlight highlight-1">99.5 درجة فهرنهايت</span> حمى بشكل عام.
+                </div>
+            </div>
+            
+            <div class="doctor-note">
+                <h4>🩺 Doctor's Note - ملاحظة الطبيب</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        Always consider the context when interpreting temperature. A slight elevation might be normal after exercise or in a warm room. Conversely, a "normal" temperature might still be significant hypothermia in a patient who was previously severely hypothermic. Always document the measurement method (oral, tympanic, temporal, axillary) as this affects the normal range. For example, axillary temperature is typically 0.5°C lower than oral temperature.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        ضع دائمًا السياق في الاعتبار عند تفسير درجة الحرارة. قد يكون الارتفاع الطفيف طبيعيًا بعد التمرين أو في غرفة دافئة. على العكس من ذلك، قد تكون درجة الحرارة "الطبيعية" لا تزال تعتبر انخفاضًا خطيرًا في درجة حرارة المريض الذي كان يعاني من انخفاض شديد في درجة الحرارة. دائمًا وثق طريقة القياس (فموية، طبلية، صدغية، إبطية) حيث يؤثر هذا على النطاق الطبيعي. على سبيل المثال، درجة حرارة الإبط تكون عادة أقل بـ 0.5 درجة مئوية من درجة الحرارة الفموية.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(number2);
+    
+    // Number 3: Vital Signs Blood Pressure
+    var number3 = document.createElement('div');
+    number3.className = 'number-slide';
+    number3.innerHTML = `
+        <div class="number-highlight">120/80</div>
+        <div class="number-title">Normal Blood Pressure - ضغط الدم الطبيعي</div>
+        <div class="number-description">Ideal blood pressure reading for adults / قراءة ضغط الدم المثالية للبالغين</div>
+        <div class="number-explanation">
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Normal blood pressure is typically considered to be around <span class="highlight highlight-2">120/80 mmHg</span>. The top number (systolic) represents the pressure when the heart beats, and the bottom number (diastolic) represents the pressure when the heart rests between beats. Hypertension (high blood pressure) is generally diagnosed when readings are consistently <span class="highlight highlight-1">130/80 mmHg</span> or higher.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يعتبر ضغط الدم الطبيعي عادة حوالي <span class="highlight highlight-2">120/80 مم زئبق</span>. يمثل الرقم العلوي (الانقباضي) الضغط عندما ينبض القلب، ويمثل الرقم السفلي (الانبساطي) الضغط عندما يرتاح القلب بين النبضات. يتم تشخيص ارتفاع ضغط الدم بشكل عام عندما تكون القراءات <span class="highlight highlight-1">130/80 مم زئبق</span> أو أعلى باستمرار.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        A 55-year-old patient has a blood pressure reading of 145/95 mmHg. The nurse recognizes this as hypertension (Stage 1). The nurse would document this finding, educate the patient about lifestyle modifications (diet, exercise, stress management), and notify the physician. The nurse might also check for other risk factors like smoking or family history of cardiovascular disease.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        مريض يبلغ من العمر 55 عامًا لديه قراءة ضغط دم 145/95 مم زئبق. تدرك الممرضة هذا على أنه ارتفاع ضغط الدم (المرحلة 1). توثق الممرضة هذه النتيجة، وتثقف المريض حول تعديلات نمط الحياة (النظام الغذائي، والتمارين، وإدارة التوتر)، وت notifying الطبيب. قد تتحقق الممرضة أيضًا من عوامل الخطر الأخرى مثل التدخين أو التاريخ العائلي لأمراض القلب والأوعية الدموية.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(number3);
+    
+    // Number 4: Respiratory Rate
+    var number4 = document.createElement('div');
+    number4.className = 'number-slide';
+    number4.innerHTML = `
+        <div class="number-highlight">12-20</div>
+        <div class="number-title">Normal Respiratory Rate - معدل التنفس الطبيعي</div>
+        <div class="number-description">Normal range for adult breaths per minute / النطاق الطبيعي لعدد أنفاس البالغين في الدقيقة</div>
+        <div class="number-explanation">
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The normal respiratory rate for a healthy adult at rest is <span class="highlight highlight-2">12 to 20 breaths per minute</span>. This rate can increase with fever, exercise, anxiety, or respiratory conditions. A rate below <span class="highlight highlight-1">12</span> (bradypnea) or above <span class="highlight highlight-1">20</span> (tachypnea) at rest may indicate an underlying health problem and requires further assessment.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يتراوح معدل التنفس الطبيعي للبالغ السليم عند الراحة من <span class="highlight highlight-2">12 إلى 20 نفسًا في الدقيقة</span>. يمكن أن يزداد هذا المعدع مع الحمى، والتمارين، والقلق، أو أمراض الجهاز التنفسي. قد يشير المعدع أقل من <span class="highlight highlight-1">12</span> (بطء التنفس) أو فوق <span class="highlight highlight-1">20</span> (سرعة التنفس) عند الراحة إلى مشكلة صحية كامنة ويتطلب تقييمًا إضافيًا.
+                </div>
+            </div>
+            
+            <div class="professor-explanation">
+                <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        When counting respirations, it's important to be discreet as patients may alter their breathing pattern if they know they're being watched. Count for a full 60 seconds for accuracy, especially if the rhythm is irregular. Note not just the rate, but also the rhythm (regular or irregular), depth (normal, shallow, or deep), and effort (easy, difficult, or labored). These characteristics provide valuable clues about the patient's respiratory status.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        عند عد الأنفاس، من المهم أن تكون حذرًا حيث قد يغير المرضى نمط تنفسهم إذا علموا أنهم مراقبون. عد لمدة 60 ثانية كاملة للدقة، خاصة إذا كان الإيقاع غير منتظم. لاحظ ليس فقط المعدل، ولكن أيضًا الإيقاع (منتظم أو غير منتظم)، والعمق (طبيعي، ضحل، أو عميق)، والمجهود (سهل، صعب، أو متعب). هذه الخصائص توفر أدلة قيمة عن الحالة التنفسية للمريض.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(number4);
+    
+    // Number 5: Heart Rate
+    var number5 = document.createElement('div');
+    number5.className = 'number-slide';
+    number5.innerHTML = `
+        <div class="number-highlight">60-100</div>
+        <div class="number-title">Normal Heart Rate - معدل ضربات القلب الطبيعي</div>
+        <div class="number-description">Normal range for adult heartbeats per minute / النطاق الطبيعي لعدد دقات قلب البالغين في الدقيقة</div>
+        <div class="number-explanation">
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The normal resting heart rate for adults is <span class="highlight highlight-2">60 to 100 beats per minute (bpm)</span>. Athletes may have lower resting heart rates. A rate above <span class="highlight highlight-1">100 bpm</span> (tachycardia) or below <span class="highlight highlight-1">60 bpm</span> (bradycardia) may indicate a problem. The rate can be affected by factors like exercise, stress, medications, and fever.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يتراوح معدل ضربات القلب الطبيعي للبالغين عند الراحة من <span class="highlight highlight-2">60 إلى 100 نبضة في الدقيقة (bpm)</span>. قد يكون لدى الرياضيين معدلات ضربات قلب أقل عند الراحة. قد يشير المعدع فوق <span class="highlight highlight-1">100 نبضة في الدقيقة</span> (تسرع القلب) أو أقل من <span class="highlight highlight-1">60 نبضة في الدقيقة</span> (بطء القلب) إلى وجود مشكلة. يمكن أن يتأثر المعدع بعوامل مثل التمارين، والإجهاد، والأدوية، والحمى.
+                </div>
+            </div>
+            
+            <div class="practical-example">
+                <h4>🏥 Practical Example - مثال عملي</h4>
+                <div class="dual-text-row">
+                    <div class="english-side">
+                        A patient who just had a cup of coffee has a heart rate of 95 bpm. This is within the normal range, but the nurse notes it's at the higher end. The nurse would document this and continue to monitor. If the patient's heart rate were 120 bpm while at rest, the nurse would investigate further for causes like anxiety, pain, fever, or cardiac issues.
+                    </div>
+                    <div class="arrow-separator"></div>
+                    <div class="arabic-side">
+                        مريض تناول للتو كوبًا من القهوة لديه معدل ضربات قلب 95 نبضة في الدقيقة. هذا ضمن النطاق الطبيعي، لكن الممرضة تلاحظ أنه في الطرف الأعلى. توثق الممرضة هذا وتستمر في المراقبة. إذا كان معدل ضربات قلب المريض 120 نبضة في الدقيقة أثناء الراحة، كانت الممرضة ستحقق أكثر من الأسباب مثل القلق، أو الألم، أو الحمى، أو مشاكل القلب.
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(number5);
+}
+
+// Populate Final Review page
+function populateFinalReview() {
+    var container = document.getElementById('final-review');
+    
+    // Review 1: Health Assessment Definition
+    var review1 = document.createElement('div');
+    review1.className = 'review-slide';
+    review1.innerHTML = `
+        <h3 class="review-title">Health Assessment Definition - تعريف التقييم الصحي</h3>
+        <div class="review-content">
+            <div class="review-english">
+                <span class="highlight highlight-2">Health Assessment</span> is the first step of the nursing process, involving the systematic collection, verification, interpretation, and documentation of data about a client's health. It includes both <span class="highlight highlight-3">subjective data</span> (what the patient says) and <span class="highlight highlight-3">objective data</span> (what the nurse observes and measures). The main purposes are to identify health status, detect actual and potential problems, establish nursing diagnoses, plan care, and evaluate outcomes.
+            </div>
+            <div class="review-arabic">
+                <span class="highlight highlight-2">التقييم الصحي</span> هو الخطوة الأولى لعملية التمريض، ويشمل الجمع المنهجي والتحقق والتفسير والتوثيق للبيانات عن صحة العميل. يشمل كل من <span class="highlight highlight-3">البيانات الذاتية</span> (ما يقوله المريض) و<span class="highlight highlight-3">البيانات الموضوعية</span> (ما تلاحظه وتقيسه الممرضة). الأغراض الرئيسية هي تحديد الحالة الصحية، وكشف المشاكل الفعلية والمحتملة، وإعداد التشخيصات التمريضية، وتخطيط الرعاية، وتقييم النتائج.
+            </div>
+        </div>
+        
+        <div class="review-explanation">
+            <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Health assessment is the foundation upon which all nursing care is built. Without a thorough and accurate assessment, any interventions planned may be inappropriate or ineffective. Think of it as building a house - you need a solid foundation (assessment) before you can build the walls (planning), roof (implementation), and ensure it's livable (evaluation). The assessment phase is where you gather all the pieces of the puzzle to understand the patient's unique health situation.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    التقييم الصحي هو الأساس الذي تُبنى عليه جميع الرعاية التمريضية. بدون تقييم شامل ودقيق، قد تكون أي تدخلات مخططة غير مناسبة أو غير فعالة. فكر فيه كبناء منزل - تحتاج إلى أساس متين (التقييم) قبل أن تتمكن من بناء الجدران (التخطيط)، والسقف (التنفيذ)، وضمان أنه صالح للسكن (التقييم). مرحلة التقييم هي حيث تجمع كل أجزاء اللغز لفهم الوضع الصحي الفريد للمريض.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-example">
+            <h4>🏥 Practical Example - مثال عملي</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A nurse performs a health assessment on a newly admitted patient with diabetes. Through the interview (subjective data), the patient reports feeling tired and having increased thirst. Through physical examination (objective data), the nurse notes dry mucous membranes and a blood glucose of 280 mg/dL. This comprehensive assessment leads to nursing diagnoses like "Imbalanced nutrition: less than body requirements related to insulin deficiency" and "Deficient fluid volume related to hyperglycemia."
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    تقوم ممرضة بإجراء تقييم صحي على مريض مقبول حديثًا مصاب بالسكري. من خلال المقابلة (البيانات الذاتية)، يبلغ المريض عن الشعور بالتعب والعطش الزائد. من خلال الفحص الجسدي (البيانات الموضوعية)، تلاحظ الممرضة الأغشية المخاطية الجافة وجلوكوز الدم 280 مجم/ديسيلتر. يؤدي هذا التقييم الشامل إلى تشخيصات تمريضية مثل "التغذية غير المتوازنة: أقل من متطلبات الجسم المرتبطة بنقص الأنسولين" و"حجم السوائل الناقص المرتبط بارتفاع سكر الدم."
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-exam-question">
+            <h4>📝 Exam Question - سؤال الامتحان</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Which of the following is considered objective data?<br><br>
+                    A) "I feel nauseous"<br>
+                    B) Patient reports pain of 5/10<br>
+                    C) Blood pressure of 140/90 mmHg<br>
+                    D) "I'm worried about my surgery"<br><br>
+                    <strong>Answer: C) Blood pressure of 140/90 mmHg</strong> - Objective data are measurable and observable, like blood pressure. The other options are subjective data reported by the patient.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    أي من الخيارات التالية تعتبر بيانات موضوعية؟<br><br>
+                    أ) "أشعر بالغثيان"<br>
+                    ب) يبلغ المريض عن ألم 5/10<br>
+                    ج) ضغط الدم 140/90 مم زئبق<br>
+                    د) "أنا قلق من جراحتي"<br><br>
+                    <strong>الإجابة: ج) ضغط الدم 140/90 مم زئبق</strong> - البيانات الموضوعية قابلة للقياس والملاحظة، مثل ضغط الدم. الخيارات الأخرى هي بيانات ذاتية أبلغها المريض.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(review1);
+    
+    // Review 2: Types of Assessment
+    var review2 = document.createElement('div');
+    review2.className = 'review-slide';
+    review2.innerHTML = `
+        <h3 class="review-title">Types of Assessment - أنواع التقييم</h3>
+        <div class="review-content">
+            <div class="review-english">
+                There are four main types of assessment: <span class="highlight highlight-2">Comprehensive</span> (complete health history and physical exam, usually on admission), <span class="highlight highlight-2">Focused</span> (specific problem or body system), <span class="highlight highlight-2">Follow-Up</span> (monitoring progress of a known problem), and <span class="highlight highlight-2">Emergency</span> (rapid assessment for life-threatening conditions). Each type serves a specific purpose and is used in different clinical situations.
+            </div>
+            <div class="review-arabic">
+                هناك أربعة أنواع رئيسية من التقييم: <span class="highlight highlight-2">الشامل</span> (تاريخ صحي كامل وفحص جسدي، عادة عند القبول)، و<span class="highlight highlight-2">المركز</span> (مشكلة محددة أو جهاز في الجسم)، و<span class="highlight highlight-2">المتابعة</span> (مراقبة تقدم مشكلة معروفة)، و<span class="highlight highlight-2">الطارئ</span> (تقييم سريع للحالات التي تهدد الحياة). كل نوع يخدم غرضًا محددًا ويستخدم في مواقف سريرية مختلفة.
+            </div>
+        </div>
+        
+        <div class="review-explanation">
+            <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Understanding which type of assessment to use is a critical nursing skill. It's about matching the intensity and focus of your assessment to the patient's needs. You wouldn't perform a comprehensive assessment on a stable patient who just needs their pain medication, nor would you do a focused assessment on a patient coming in for their first admission. The key is to always ask yourself: "What information do I need right now to provide the best care for this patient?"
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    فهم نوع التقييم الذي يجب استخدامه مهارة تمريضية حرجة. إنه يتعلق بمطابقة شدة وتركيز تقييمك مع احتياجات المريض. لن تقوم بإجراء تقييم شامل لمريض مستقر يحتاج فقط إلى دواء الألم، ولن تقوم بتقييم مركز على مريض يأتي للقبول لأول مرة. المفتاح هو أن تسأل نفسك دائمًا: "ما هي المعلومات التي أحتاجها الآن لتقديم أفضل رعاية لهذا المريض؟"
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-example">
+            <h4>🏥 Practical Example - مثال عملي</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    In the emergency department, a patient arrives with chest pain. The nurse immediately performs an emergency assessment focusing on ABCs (airway, breathing, circulation) and quickly obtains an ECG. Once the patient is stabilized, the nurse will then perform a more comprehensive assessment. Later, if the patient is diagnosed with angina, they will receive focused assessments specifically related to their cardiac status and pain management.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    في قسم الطوارئ، يصل مريض يعاني من ألم في الصدر. تقوم الممرضة فورًا بإجراء تقييم طارئ يركز على ABCs (مجرى الهواء، التنفس، الدورة الدموية) وتحصل على تخطيط القلب الكهربائي بسرعة. بمجرد استقرار المريض، ستقوم الممرضة بعد ذلك بإجراء تقييم أكثر شمولاً. لاحقًا، إذا تم تشخيص المريض بالذبحة الصدرية، سيتلقون تقييمات مركزة تحديدًا تتعلق بحالتهم القلبية وإدارة الألم.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-exam-question">
+            <h4>📝 Exam Question - سؤال الامتحان</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A nurse is caring for a patient who was admitted three days ago with pneumonia. The patient now has a fever. Which type of assessment should the nurse perform?<br><br>
+                    A) Comprehensive assessment<br>
+                    B) Focused assessment<br>
+                    C) Follow-up assessment<br>
+                    D) Emergency assessment<br><br>
+                    <strong>Answer: C) Follow-up assessment</strong> - The patient has a known problem (pneumonia) and the nurse is monitoring for changes (new fever), which is the definition of a follow-up assessment.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    ممرضة تعتني بمريض تم قبوله قبل ثلاثة أيام بسبب الالتهاب الرئوي. المريض يعاني الآن من حمى. أي نوع من التقييم يجب على الممرضة إجراؤه؟<br><br>
+                    أ) تقييم شامل<br>
+                    ب) تقييم مركز<br>
+                    ج) تقييم متابعة<br>
+                    د) تقييم طارئ<br><br>
+                    <strong>الإجابة: ج) تقييم متابعة</strong> - المريض لديه مشكلة معروفة (الالتهاب الرئوي) والممرضة تراقبة التغيرات (حمى جديدة)، وهو تعريف التقييم المتابعة.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(review2);
+    
+    // Review 3: Interview Techniques
+    var review3 = document.createElement('div');
+    review3.className = 'review-slide';
+    review3.innerHTML = `
+        <h3 class="review-title">Interview Techniques - تقنيات المقابلة</h3>
+        <div class="review-content">
+            <div class="review-english">
+                Effective interviewing requires a mix of <span class="highlight highlight-2">open-ended questions</span> (to encourage detailed responses) and <span class="highlight highlight-2">closed-ended questions</span> (for specific information). The interview has three phases: <span class="highlight highlight-3">Introductory</span> (establish rapport), <span class="highlight highlight-3">Working</span> (collect data), and <span class="highlight highlight-3">Termination</span> (summarize). Key skills include active listening, therapeutic silence, and avoiding misleading questions.
+            </div>
+            <div class="review-arabic">
+                المقابلة الفعالة تتطلب مزيجًا من <span class="highlight highlight-2">الأسئلة المفتوحة</span> (لتشجيع الردود المفصلة) و<span class="highlight highlight-2">الأسئلة المغلقة</span> (للمعلومات المحددة). المقابلة لها ثلاث مراحل: <span class="highlight highlight-3">التمهيدية</span> (بناء العلاقة)، و<span class="highlight highlight-3">العاملة</span> (جمع البيانات)، و<span class="highlight highlight-3">الإنهاء</span> (تلخيص). المهارات الرئيسية تشمل الاستماع النشط، والصمت العلاجي، وتجنب الأسئلة المضللة.
+            </div>
+        </div>
+        
+        <div class="review-explanation">
+            <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    The interview is where you build the therapeutic relationship with your patient. It's not just about collecting data; it's about making the patient feel heard, understood, and respected. The way you ask questions can either open up communication or shut it down. Remember that the patient is the expert on their own experience - your role is to guide them in sharing that experience with you in a way that provides the information you need for their care.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    المقابلة هي حيث تبني العلاقة العلاجية مع مريضك. إنها ليست فقط لجمع البيانات؛ إنها لجعل المريض يشعر بأنه مسموع ومفهوم ومحترم. طريقة طرحك للأسئلة يمكن إما أن تفتح التواصل أو تغلقه. تذكر أن المريض هو الخبير في تجربته الخاصة - دورك هو توجيههم لمشاركة هذه التجربة معك بطريقة توفر المعلومات التي تحتاجها لرعايتهم.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-example">
+            <h4>🏥 Practical Example - مثال عملي</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A nurse begins an interview with an elderly patient by saying, "Good morning, Mrs. Jones. I'm here to learn more about how you've been feeling. Can you tell me in your own words what brought you to the hospital today?" (open-ended). After the patient shares her story, the nurse asks, "On a scale of 0 to 10, how would you rate your pain right now?" (closed-ended) to get specific data for the assessment.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    تبدأ ممرضة مقابلة مع مريضة مسنة بقولها: "صباح الخير يا سيدة جونز. أنا هنا لأعرف المزيد عن كيف كنت تشعرين. هل يمكنك أن تخبرني بكلماتك الخاصة ما الذي جاء بك إلى المستشفى اليوم؟" (مفتوح). بعد أن تشارك المريضة قصتها، تسأل الممرضة: "على مقياس من 0 إلى 10، كيف تقيمين ألمك الآن؟" (مغلق) للحصول على بيانات محددة للتقييم.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-exam-question">
+            <h4>📝 Exam Question - سؤال الامتحان</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Which question is an example of an open-ended question?<br><br>
+                    A) "Do you have any pain?"<br>
+                    B) "Are you allergic to any medications?"<br>
+                    C) "How have you been coping with your illness?"<br>
+                    D) "Did you take your medication this morning?"<br><br>
+                    <strong>Answer: C) "How have you been coping with your illness?"</strong> - Open-ended questions encourage a detailed narrative response and cannot be answered with a simple "yes" or "no."
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    أي سؤال هو مثال على سؤال مفتوح؟<br><br>
+                    أ) "هل تعاني من أي ألم؟"<br>
+                    ب) "هل لديك حساسية من أي أدوية؟"<br>
+                    ج) "كيف كنت تتعامل مع مرضك؟"<br>
+                    د) "هل تناولت دواءك هذا الصباح؟"<br><br>
+                    <strong>الإجابة: ج) "كيف كنت تتعامل مع مرضك؟"</strong> - الأسئلة المفتوحة تشجع على رد سردي مفصل ولا يمكن الإجابة عليها بـ "نعم" أو "لا" بسيطة.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(review3);
+    
+    // Review 4: Data Types
+    var review4 = document.createElement('div');
+    review4.className = 'review-slide';
+    review4.innerHTML = `
+        <h3 class="review-title">Subjective vs Objective Data - البيانات الذاتية مقابل الموضوعية</h3>
+        <div class="review-content">
+            <div class="review-english">
+                <span class="highlight highlight-2">Subjective data</span> are symptoms the patient reports (e.g., pain, nausea). <span class="highlight highlight-2">Objective data</span> are signs the nurse observes or measures (e.g., blood pressure, wound appearance). Both types are essential for a complete assessment. Subjective data provide the patient's perspective, while objective data provide measurable evidence. Together, they create a comprehensive picture of the patient's health status.
+            </div>
+            <div class="review-arabic">
+                <span class="highlight highlight-2">البيانات الذاتية</span> هي أعراض يبلغها المريض (مثل الألم، الغثيان). <span class="highlight highlight-2">البيانات الموضوعية</span> هي علامات تلاحظها أو تقيسها الممرضة (مثل ضغط الدم، مظهر الجرح). كلا النوعين ضروريان للتقييم الكامل. توفر البيانات الذاتية وجهة نظر المريض، بينما توفر البيانات الموضوعية أدلة قابلة للقياس. معًا، تنشئ صورة شاملة للحالة الصحية للمريض.
+            </div>
+        </div>
+        
+        <div class="review-explanation">
+            <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    Think of subjective and objective data as two sides of the same coin. One without the other gives you an incomplete picture. A patient might report severe pain (subjective), but have normal vital signs (objective). Or a patient might deny pain (subjective) but be grimacing and guarding an area (objective). As a nurse, you must value both types of data equally and investigate when there's a discrepancy between what the patient says and what you observe.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    فكر في البيانات الذاتية والموضوعية كوجهين لنفس العملة. واحد بدون الآخر يعطيك صورة غير مكتملة. قد يبلغ المريض عن ألم شديد (ذاتي)، ولكن لديه علامات حيوية طبيعية (موضوعي). أو قد ينكر المريض الألم (ذاتي) ولكنه يكشرم ويحمي منطقة (موضوعي). كممرضة، يجب أن تقدر كلا النوعين من البيانات على قدم المساواة وتحقق عندما يكون هناك تناقض بين ما يقوله المريض وما تلاحظه.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-example">
+            <h4>🏥 Practical Example - مثال عملي</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A patient says "I'm fine" (subjective) but the nurse observes they are pale, diaphoretic, and have a blood pressure of 90/50 mmHg (objective). The nurse recognizes the objective signs of shock despite the patient's subjective report. This demonstrates why both types of data are crucial - relying only on what the patient says would miss a life-threatening condition.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يقول المريض "أنا بخير" (ذاتي) ولكن تلاحظ الممرضة أنه شاحب، متعرق، وله ضغط دم 90/50 مم زئبق (موضوعي). تدرك الممرضة العلامات الموضوعية للصدمة على الرغم من التقرير الذاتي للمريض. هذا يوضح لماذا كلا النوعين من البيانات حاسمان - الاعتماد فقط على ما يقوله المريض سيفتقد حالة تهدد الحياة.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-exam-question">
+            <h4>📝 Exam Question - سؤال الامتحان</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A patient tells the nurse, "I feel so dizzy I can't stand up." This is an example of:<br><br>
+                    A) Objective data<br>
+                    B) Subjective data<br>
+                    C) Verification of data<br>
+                    D) Interpretation of data<br><br>
+                    <strong>Answer: B) Subjective data</strong> - This is information reported by the patient from their perspective that cannot be directly measured or observed by others.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يخبر المريض الممرضة: "أشعر بالدوار الشديد لدرجة لا أستطيع الوقوف." هذا مثال على:<br><br>
+                    أ) بيانات موضوعية<br>
+                    ب) بيانات ذاتية<br>
+                    ج) التحقق من البيانات<br>
+                    د) تفسير البيانات<br><br>
+                    <strong>الإجابة: ب) بيانات ذاتية</strong> - هذه معلومات يبلغها المريض من وجهة نظره التي لا يمكن قياسها أو ملاحظتها مباشرة من قبل الآخرين.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(review4);
+    
+    // Review 5: COLDSPA Mnemonic
+    var review5 = document.createElement('div');
+    review5.className = 'review-slide';
+    review5.innerHTML = `
+        <h3 class="review-title">COLDSPA Mnemonic - اختصار COLDSPA</h3>
+        <div class="review-content">
+            <div class="review-english">
+                <span class="highlight highlight-2">COLDSPA</span> is a mnemonic used to systematically assess symptoms: <span class="highlight highlight-3">C</span>haracter (description of the symptom), <span class="highlight highlight-3">O</span>nset (when it began), <span class="highlight highlight-3">L</span>ocation (where it is), <span class="highlight highlight-3">D</span>uration (how long it lasts), <span class="highlight highlight-3">S</span>everity (how bad it is), <span class="highlight highlight-3">P</span>attern (what makes it better/worse), and <span class="highlight highlight-3">A</span>ssociated factors (other symptoms).
+            </div>
+            <div class="review-arabic">
+                <span class="highlight highlight-2">COLDSPA</span> هو اختصار يستخدم لتقييم الأعراض بشكل منهجي: <span class="highlight highlight-3">C</span>haracter (وصف العرض)، <span class="highlight highlight-3">O</span>nset (متى بدأ)، <span class="highlight highlight-3">L</span>ocation (أين هو)، <span class="highlight highlight-3">D</span>uration (كم مدته)، <span class="highlight highlight-3">S</span>everity (مدى سوءه)، <span class="highlight highlight-3">P</span>attern (ما الذي يجعله أفضل/أسوأ)، و<span class="highlight highlight-3">A</span>ssociated factors (الأعراض الأخرى).
+            </div>
+        </div>
+        
+        <div class="review-explanation">
+            <h4>👨‍🏫 Professor's Explanation - شرح الأستاذ</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    COLDSPA is a powerful tool because it ensures you don't miss important aspects of a symptom assessment. It provides a structured approach that guarantees consistency and completeness. For example, when assessing pain, knowing the character (sharp vs. dull) can help differentiate between different types of headaches. Knowing the pattern (what makes it worse) can help identify triggers. This systematic approach turns a vague complaint like "my stomach hurts" into detailed, actionable information.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    COLDSPA أداة قوية لأنها تضمن عدم تفويت جوانب مهمة في تقييم الأعراض. توفر نهجًا منظمًا يضمن الاتساق والاكتمال. على سبيل المثال، عند تقييم الألم، معرفة الطبيعة (حاد مقابل خفيف) يمكن أن تساعد في التمييز بين أنواع مختلفة من الصداع. معرفة النمط (ما الذي يجعله أسوأ) يمكن أن تساعد في تحديد المحفزات. هذا النهج المنهجي يحول شكوى غامضة مثل "بطني يؤلمني" إلى معلومات مفصلة وقابلة للتنفيذ.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-example">
+            <h4>🏥 Practical Example - مثال عملي</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    A patient complains of headache. Using COLDSPA, the nurse learns: C - throbbing pain; O - started this morning; L - behind the right eye; D - constant for 3 hours; S - 8/10; P - worse with light and noise; A - nausea and photophobia. This detailed assessment points toward migraine rather than tension headache, guiding appropriate nursing interventions.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    يشكو مريض من الصداع. باستخدام COLDSPA، تتعلم الممرضة: C - ألم نابض؛ O - بدأ هذا الصباح؛ L - خلف العين اليمنى؛ D - مستمر لمدة 3 ساعات؛ S - 8/10؛ P - أسوأ مع الضوء والضوضاء؛ A - غثيان وفرط الضوء. هذا التقييم المفصل يشير إلى الصداع النصفي بدلاً من صداع التوتر، موجهًا التدخلات التمريضية المناسبة.
+                </div>
+            </div>
+        </div>
+        
+        <div class="review-exam-question">
+            <h4>📝 Exam Question - سؤال الامتحان</h4>
+            <div class="dual-text-row">
+                <div class="english-side">
+                    In the COLDSPA mnemonic, what does the "P" stand for?<br><br>
+                    A) Position<br>
+                    B) Pattern<br>
+                    C) Past history<br>
+                    D) Pulse<br><br>
+                    <strong>Answer: B) Pattern</strong> - In COLDSPA, P stands for Pattern, which refers to factors that make the symptom better or worse.
+                </div>
+                <div class="arrow-separator"></div>
+                <div class="arabic-side">
+                    في اختصار COLDSPA، ماذا تعني "P"؟<br><br>
+                    أ) الموضع<br>
+                    ب) النمط<br>
+                    ج) التاريخ الماضي<br>
+                    د) النبض<br><br>
+                    <strong>الإجابة: ب) النمط</strong> - في COLDSPA، P تعني النمط، والذي يشير إلى العوامل التي تجعل العرض أفضل أو أسوأ.
+                </div>
+            </div>
+        </div>
+    `;
+    container.appendChild(review5);
+}
+
+// Initialize all pages when DOM is loaded
+window.addEventListener('DOMContentLoaded', function() {
+    if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark-mode');
+        document.querySelector('.theme-toggle').textContent = '☀️';
+    }
+    
+    updateFlashcard();
+    populateDetailedExplanation();
+    populateComparisons();
+    populateImportantNumbers();
+    populateFinalReview();
+});
+</script>
+</body>
+</html>
